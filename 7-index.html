@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار دراع البلايستيشن | يوسف ستور</title>
+<meta name="description" content="وصّل الدراع بكابل USB أو بالبلوتوث ودوس أي زرار. الصفحة بتفحص كل الأزرار والعصي والتريجرز والاهتزاز لحظة بلحظة، وبتكشف دريفت العصي.">
+<style>
+:root {
+    --ink: #251f21;
+    --ink-2: #585254;
+    --ink-4: #c0bebf;
+    --hairline: #eae9ea;
+    --teal: #73a89a;
+    --teal-dark: #3f7263;
+    --red: #ed313e;
+    --page: #ffffff;
+    --sand: #f4efec;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--sand);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+    font-size: 14px; line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+.card {
+    background: var(--page);
+    max-width: 1040px;
+    margin: 24px auto;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(37,31,33,0.08);
+    padding: 24px;
+}
+@media (min-width: 768px) { .card { padding: 36px; } }
+
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+@media (min-width: 768px) { h1 { font-size: 36px; } }
+.fact { font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+.fact.on { color: var(--teal-dark); }
+.fact.off { color: var(--ink-2); }
+.intro { color: var(--ink); font-size: 15px; line-height: 26px; margin: 0 0 8px; max-width: 640px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(115,168,154,.5); } 50% { box-shadow: 0 0 0 8px rgba(115,168,154,0); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.anim { animation: rise .4s cubic-bezier(.22,.9,.3,1) both; }
+.anim-1 { animation-delay: .05s; }
+
+.brand { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
+.brand img { width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 4px 14px rgba(37,31,33,.14); transition: transform .25s ease; }
+.brand img:hover { transform: scale(1.06) rotate(-2deg); }
+.brand-name { font-weight: 700; font-size: 19px; }
+.brand-sub { color: var(--ink-2); font-size: 13px; }
+
+.hero { text-align: center; margin: 4px 0 8px; }
+.hero img { max-width: 100%; max-height: 420px; border-radius: 24px; animation: floaty 5.5s ease-in-out infinite; }
+.hero .cap { color: var(--ink-2); font-size: 12px; margin-top: 6px; }
+
+section { margin-top: 28px; }
+h2 { font-size: 21px; margin: 0 0 14px; letter-spacing: -0.02em; }
+
+.status { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid var(--hairline); border-radius: 14px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--ink-4); flex: none; }
+.dot.on { background: var(--teal); animation: pulse 1.6s ease-out infinite; }
+.status-name { font-weight: 700; }
+
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; padding: 10px 0; border-bottom: 1px solid var(--hairline); color: var(--ink); }
+ol.steps li::before { content: counter(s) "."; color: var(--ink-2); margin-inline-end: 10px; }
+ol.steps li:last-child { border-bottom: 0; }
+
+.callout { border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 14px; }
+.callout.note { border-inline-start: 3px solid var(--ink-4); background: #faf8f7; }
+.callout.warn { background: var(--sand); }
+.callout b { display: block; margin-bottom: 2px; }
+
+.progressline { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 13px; margin-bottom: 8px; }
+.progress { height: 8px; background: var(--hairline); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+.progress > div { height: 100%; background: var(--teal); border-radius: 99px; transition: width .25s ease; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.key { position: relative; border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 6px 12px; text-align: center; background: var(--page); transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease; }
+.key .sym { display: block; font-size: 20px; line-height: 1.2; direction: ltr; }
+.key .nm { display: block; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.key .chk { position: absolute; top: 6px; inset-inline-end: 8px; font-size: 12px; font-weight: 700; color: var(--teal); }
+.key.seen { border-color: var(--teal); }
+.key.on { background: var(--teal); border-color: var(--teal); transform: scale(.94); box-shadow: 0 6px 16px rgba(115,168,154,.4); }
+.key.on .sym, .key.on .nm, .key.on .chk { color: #fff; }
+
+.sticks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 620px) { .sticks { grid-template-columns: 1fr; } }
+.stick-title { display: flex; align-items: center; justify-content: space-between; font-weight: 700; margin-bottom: 10px; }
+.stickbox { position: relative; aspect-ratio: 1; max-height: 240px; margin-inline: auto; width: 100%; border: 1px solid var(--hairline); border-radius: 18px; direction: ltr; overflow: hidden;
+    background: linear-gradient(var(--hairline), var(--hairline)) 50% 0 / 1px 100% no-repeat,
+                linear-gradient(var(--hairline), var(--hairline)) 0 50% / 100% 1px no-repeat, var(--page); }
+.zone { position: absolute; left: 50%; top: 50%; width: 20%; height: 20%; transform: translate(-50%,-50%); border: 1px dashed var(--teal); border-radius: 50%; opacity: .6; }
+.sdot { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); transform: translate(-50%,-50%); box-shadow: 0 3px 10px rgba(37,31,33,.25); transition: left .04s linear, top .04s linear; }
+.stick-vals { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--ink-2); font-size: 13px; }
+.stick-vals bdi, .trigval bdi { font-weight: 700; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
+
+.chip { display: inline-block; padding: 3px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+.chip.ok { background: rgba(115,168,154,.16); color: var(--teal-dark); }
+.chip.bad { background: rgba(237,49,62,.12); color: var(--red); }
+
+.triggers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 620px) { .triggers { grid-template-columns: 1fr; } }
+.bar { height: 14px; border-radius: 99px; background: var(--hairline); overflow: hidden; direction: ltr; }
+.bar > div { height: 100%; background: var(--teal); border-radius: 99px; transition: width .06s linear; }
+
+button.action { appearance: none; border: 0; border-radius: 8px; cursor: pointer; background: var(--ink); color: #fff; font: inherit; font-weight: 700; padding: 12px 20px; min-height: 44px; transition: transform .12s ease, box-shadow .12s ease; }
+button.action:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37,31,33,.22); }
+button.action:active { transform: translateY(1px) scale(.98); box-shadow: none; }
+.buzzrow { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.caption { color: var(--ink-2); font-size: 12px; }
+
+.closing { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 12px; line-height: 20px; }
+#tester { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>اختبار دراع البلايستيشن</h1>
+    <div class="fact off" id="fact">مستني الدراع</div>
+    <p class="intro">وصّل الدراع بكابل USB أو بالبلوتوث ودوس أي زرار. الصفحة بتفحص كل الأزرار والعصي والتريجرز والاهتزاز لحظة بلحظة، وبتكشف دريفت العصي.</p>
+
+    <div class="brand anim">
+        <img src="logo.png" alt="لوجو يوسف ستور">
+        <div>
+            <div class="brand-name">يوسف ستور</div>
+            <div class="brand-sub">بيع وصيانة أجهزة ودراعات البلايستيشن</div>
+        </div>
+    </div>
+
+    <div class="hero anim anim-1">
+        <img src="hero.png" alt="رسم توضيحي لدراع بلايستيشن">
+        <div class="cap">رسم توضيحي</div>
+    </div>
+
+    <section id="connect-help">
+        <h2>إزاي توصل الدراع</h2>
+        <ol class="steps">
+            <li>وصّل الدراع بكابل USB، أو بالبلوتوث: دوس مطولًا على زرار PS مع زرار شير (أو كرييت في PS5) لحد ما اللمبة تومض، وبعدين اختار الدراع من إعدادات البلوتوث.</li>
+            <li>دوس أي زرار في الدراع عشان المتصفح يحس بيه.</li>
+            <li>كل قراءات الدراع هتظهر هنا على طول.</li>
+        </ol>
+        <div class="callout note"><b>ملحوظة</b>أحسن تجربة على جوجل كروم، من موبايل أندرويد أو لابتوب.</div>
+    </section>
+
+    <div id="tester">
+        <section>
+            <h2>الحالة</h2>
+            <div class="status anim">
+                <span class="dot on"></span>
+                <span class="status-name" id="pad-name"></span>
+            </div>
+        </section>
+
+        <section>
+            <h2>الأزرار</h2>
+            <div class="progressline"><span id="tested-line">جرّبت 0 من 18 زرار</span></div>
+            <div class="progress"><div id="tested-bar" style="width:0%"></div></div>
+            <div class="grid" id="buttons"></div>
+        </section>
+
+        <section>
+            <h2>العصي ودريفت</h2>
+            <div class="sticks">
+                <div>
+                    <div class="stick-title"><span>العصا الشمال</span><span class="chip ok" id="chip-l">سليمة</span></div>
+                    <div class="stickbox"><div class="zone"></div><div class="sdot" id="dot-l" style="left:50%;top:50%"></div></div>
+                    <div class="stick-vals">
+                        <span>أفقي <bdi id="lx">0.00</bdi></span>
+                        <span>رأسي <bdi id="ly">0.00</bdi></span>
+                        <span>أعلى انحراف <bdi id="ld">0%</bdi></span>
+                    </div>
+                </div>
+                <div>
+                    <div class="stick-title"><span>العصا اليمين</span><span class="chip ok" id="chip-r">سليمة</span></div>
+                    <div class="stickbox"><div class="zone"></div><div class="sdot" id="dot-r" style="left:50%;top:50%"></div></div>
+                    <div class="stick-vals">
+                        <span>أفقي <bdi id="rx">0.00</bdi></span>
+                        <span>رأسي <bdi id="ry">0.00</bdi></span>
+                        <span>أعلى انحراف <bdi id="rd">0%</bdi></span>
+                    </div>
+                </div>
+            </div>
+            <div class="callout warn"><b>إزاي تقيس الدريفت</b>سيب الدراع على سطح ثابت من غير ما تلمس العصي، دوس «تصفير القراءة» واستنى ثواني. لو أعلى انحراف عدّى 10% يبقى العصا فيها دريفت ومحتاجة صيانة.</div>
+            <div style="margin-top:12px"><button type="button" class="action" id="reset">تصفير القراءة</button></div>
+        </section>
+
+        <section>
+            <h2>التريجرز</h2>
+            <div class="triggers">
+                <div>
+                    <div class="stick-title"><span>L2</span><span class="trigval"><bdi id="l2v">0%</bdi></span></div>
+                    <div class="bar"><div id="l2b" style="width:0%"></div></div>
+                </div>
+                <div>
+                    <div class="stick-title"><span>R2</span><span class="trigval"><bdi id="r2v">0%</bdi></span></div>
+                    <div class="bar"><div id="r2b" style="width:0%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>الاهتزاز</h2>
+            <div class="buzzrow">
+                <button type="button" class="action" id="buzz-soft">اهتزاز خفيف</button>
+                <button type="button" class="action" id="buzz-strong">اهتزاز قوي</button>
+            </div>
+            <div class="caption" id="buzz-note">دوس وجرب، الدراع المفروض يهز ثانية ونص.</div>
+        </section>
+    </div>
+
+    <div class="closing">كل الفحص بيتم على جهازك، ومفيش أي بيانات بتتبعت بره. صفحة يوسف ستور لفحص الدراعات قبل البيع أو الصيانة.</div>
+</div>
+
+<script>
+(function () {
+    var BUTTONS = [
+        { i: 3, name: 'مثلث', sym: '△' },
+        { i: 1, name: 'دايرة', sym: '◯' },
+        { i: 0, name: 'إكس', sym: '✕' },
+        { i: 2, name: 'مربع', sym: '▢' },
+        { i: 4, name: 'L1', sym: 'L1' },
+        { i: 5, name: 'R1', sym: 'R1' },
+        { i: 6, name: 'L2', sym: 'L2' },
+        { i: 7, name: 'R2', sym: 'R2' },
+        { i: 8, name: 'شير / كرييت', sym: '⤴' },
+        { i: 9, name: 'أوبشنز', sym: '☰' },
+        { i: 10, name: 'L3', sym: 'L3' },
+        { i: 11, name: 'R3', sym: 'R3' },
+        { i: 12, name: 'فوق', sym: '▲' },
+        { i: 13, name: 'تحت', sym: '▼' },
+        { i: 14, name: 'شمال', sym: '◀' },
+        { i: 15, name: 'يمين', sym: '▶' },
+        { i: 16, name: 'PS', sym: 'PS' },
+        { i: 17, name: 'التاتش باد', sym: '▭' }
+    ];
+    var DRIFT_LIMIT = 0.10;
+    var tested = {};
+    var peaks = { lx: 0, ly: 0, rx: 0, ry: 0 };
+    var keys = {};
+
+    var grid = document.getElementById('buttons');
+    BUTTONS.forEach(function (b) {
+        var d = document.createElement('div');
+        d.className = 'key';
+        d.innerHTML = '<span class="sym">' + b.sym + '</span><span class="nm">' + b.name + '</span><span class="chk" style="display:none">✓</span>';
+        grid.appendChild(d);
+        keys[b.i] = d;
+    });
+
+    function $(id) { return document.getElementById(id); }
+    function pct(v) { return Math.round(Math.min(1, Math.abs(v)) * 100) + '%'; }
+
+    function padName(id) {
+        var low = id.toLowerCase();
+        if (low.indexOf('0ce6') >= 0 || low.indexOf('0df2') >= 0 || low.indexOf('dualsense') >= 0) return 'دراع PS5 (DualSense)';
+        if (low.indexOf('054c') >= 0 || low.indexOf('dualshock') >= 0 || low.indexOf('wireless controller') >= 0) return 'دراع PS4 (DualShock 4)';
+        return id.length > 42 ? id.slice(0, 42) + '…' : id;
+    }
+
+    function getPad() {
+        if (!navigator.getGamepads) return null;
+        var list = navigator.getGamepads();
+        for (var k = 0; k < list.length; k++) { if (list[k] && list[k].connected) return list[k]; }
+        return null;
+    }
+
+    function chip(el, drift) {
+        if (drift > DRIFT_LIMIT) { el.className = 'chip bad'; el.textContent = 'فيه دريفت'; }
+        else { el.className = 'chip ok'; el.textContent = 'سليمة'; }
+    }
+
+    function tick() {
+        var pad = getPad();
+        var fact = $('fact');
+        if (!pad) {
+            fact.textContent = 'مستني الدراع';
+            fact.className = 'fact off';
+            $('connect-help').style.display = '';
+            $('tester').style.display = 'none';
+        } else {
+            fact.textContent = 'الدراع متوصل';
+            fact.className = 'fact on';
+            $('connect-help').style.display = 'none';
+            $('tester').style.display = 'block';
+            $('pad-name').textContent = padName(pad.id);
+
+            var count = 0, i, b;
+            for (i = 0; i < BUTTONS.length; i++) {
+                b = BUTTONS[i];
+                var st = pad.buttons[b.i];
+                var on = !!(st && st.pressed);
+                if (on) tested[b.i] = true;
+                var el = keys[b.i];
+                el.className = 'key' + (on ? ' on' : '') + (tested[b.i] ? ' seen' : '');
+                el.querySelector('.chk').style.display = (tested[b.i] && !on) ? '' : 'none';
+            }
+            for (i in tested) if (tested[i]) count++;
+            $('tested-line').textContent = 'جرّبت ' + count + ' من ' + BUTTONS.length + ' زرار';
+            $('tested-bar').style.width = (count / BUTTONS.length * 100) + '%';
+
+            var ax = pad.axes;
+            var lx = ax[0] || 0, ly = ax[1] || 0, rx = ax[2] || 0, ry = ax[3] || 0;
+            peaks.lx = Math.max(peaks.lx, Math.abs(lx));
+            peaks.ly = Math.max(peaks.ly, Math.abs(ly));
+            peaks.rx = Math.max(peaks.rx, Math.abs(rx));
+            peaks.ry = Math.max(peaks.ry, Math.abs(ry));
+            var ld = Math.max(peaks.lx, peaks.ly), rd = Math.max(peaks.rx, peaks.ry);
+
+            $('dot-l').style.left = (50 + lx * 38) + '%';
+            $('dot-l').style.top = (50 - ly * 38) + '%';
+            $('dot-r').style.left = (50 + rx * 38) + '%';
+            $('dot-r').style.top = (50 - ry * 38) + '%';
+            $('lx').textContent = lx.toFixed(2); $('ly').textContent = ly.toFixed(2);
+            $('rx').textContent = rx.toFixed(2); $('ry').textContent = ry.toFixed(2);
+            $('ld').textContent = pct(ld); $('rd').textContent = pct(rd);
+            chip($('chip-l'), ld); chip($('chip-r'), rd);
+
+            var l2 = pad.buttons[6] ? pad.buttons[6].value : 0;
+            var r2 = pad.buttons[7] ? pad.buttons[7].value : 0;
+            $('l2b').style.width = pct(l2); $('l2v').textContent = pct(l2);
+            $('r2b').style.width = pct(r2); $('r2v').textContent = pct(r2);
+
+            if (!pad.vibrationActuator) {
+                $('buzz-note').textContent = 'الاهتزاز مش مدعوم من التوصيلة دي. عشان يشتغل: دراع PS5 متوصل بكابل USB على جوجل كروم.';
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+
+    $('reset').addEventListener('click', function () {
+        peaks = { lx: 0, ly: 0, rx: 0, ry: 0 };
+    });
+
+    function buzz(strong, weak) {
+        var pad = getPad();
+        var act = pad && pad.vibrationActuator;
+        if (act && typeof act.playEffect === 'function') {
+            $('buzz-note').textContent = 'دوس وجرب، الدراع المفروض يهز ثانية ونص.';
+            act.playEffect('dual-rumble', { duration: 1500, strongMagnitude: strong, weakMagnitude: weak }).catch(function () {
+                $('buzz-note').textContent = 'الاهتزاز مااشتغلش. جرّب كابل USB على كروم.';
+            });
+        } else {
+            $('buzz-note').textContent = 'الاهتزاز مش مدعوم من التوصيلة دي. عشان يشتغل: دراع PS5 متوصل بكابل USB على جوجل كروم.';
+        }
+    }
+    $('buzz-soft').addEventListener('click', function () { buzz(0.2, 0.9); });
+    $('buzz-strong').addEventListener('click', function () { buzz(1, 1); });
+
+    requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
