@@ -1,4 +1,22 @@
 <!DOCTYPE html>
+<!--
+  Stick-centre calibration code is derived from dualshock-tools:
+  https://github.com/dualshock-tools/dualshock-tools.github.io
+  MIT License
+  Copyright (c) 2024 the_al
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+  Credits: the_al, Mathias Malmqvist.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -24,6 +42,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 @keyframes shine{to{background-position:-200% 0}}
 .title{font-size:clamp(15px,2.2vw,22px);font-weight:800;text-align:center;flex:1}
 .title em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chg{font-weight:700;line-height:1.5;padding:4px 14px}.chg.ok{color:var(--ok)}.chg.warn{color:#ffb020}.chg.bad{color:var(--bad)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.bat{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--tx);direction:rtl}
+.bat.link,.bat.na{color:var(--mut)}.bat.link{cursor:pointer}.bat.link:hover{border-color:var(--cyan)}
+.bat svg{flex:none}
 .status{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
 .status i{width:10px;height:10px;border-radius:50%;background:#ffb020;animation:pulse 1.8s infinite;color:rgba(255,176,32,.6)}
 .status.on i{background:var(--ok);color:rgba(46,229,157,.6)}
@@ -50,6 +73,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 .prog div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px;transition:width .25s}
 .big{font-size:13px;margin-bottom:8px;color:var(--mut)}
 .calres{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.calres .chip{direction:ltr}
+.steps{padding-inline-start:18px;font-size:12.5px;color:var(--mut);margin-bottom:10px}.steps li{margin:2px 0}
+.calbtn{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:800;font-size:14px;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,var(--blue),#27a9ff);box-shadow:0 8px 22px rgba(39,140,255,.35);transition:transform .15s,box-shadow .15s}.calbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(39,140,255,.5)}
+.big.ok{color:var(--ok)}.big.err{color:var(--bad)}
+.calgo{width:100%;background:linear-gradient(90deg,var(--blue),#27a9ff);border-color:transparent}
+.calgo:disabled{opacity:.55;cursor:wait;transform:none}
+.warn{color:#ffb020;font-size:11.5px;margin-top:8px;line-height:1.4}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
 .sticks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sbox{text-align:center}
@@ -78,7 +107,7 @@ button:active{transform:scale(.96)}
  .panel{padding:9px 11px;border-radius:16px;justify-content:flex-start}
  .panel h2{font-size:12.5px;margin-bottom:5px}
  .big{font-size:11.5px;margin-bottom:5px}.calres{margin:5px 0 0}.p-prog .reset{display:inline-block}
- .note,.sbox small{display:none}
+ .note,.sbox small{display:none}.warn{font-size:10.5px;margin-top:5px;line-height:1.3}.bat{font-size:11px;padding:5px 9px;gap:5px}.bat svg{width:22px;height:11px}.status{font-size:11.5px;padding:5px 9px}
  .pos{width:48px;height:48px;margin-bottom:3px}.pos i{width:8px;height:8px}
  .sticks{gap:6px}.reset{display:none}
  .row{margin:4px 0;font-size:12px}.row .v{width:34px}
@@ -94,6 +123,7 @@ button:active{transform:scale(.96)}
  .title{display:none}.brand svg{width:34px;height:34px}.wm b{font-size:17px}.wm span{font-size:8px}
  .hint{padding-bottom:4px;font-size:11px}
 }
+@media(max-height:520px){.panel h2{font-size:12px;margin-bottom:4px}.big{font-size:11px;margin-bottom:4px}.calgo{padding:6px 8px;font-size:12px}.warn{font-size:9.5px;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -103,7 +133,7 @@ button:active{transform:scale(.96)}
 <header>
   <div class="brand"><svg viewBox="0 0 120 120" aria-label="Yousef Store logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27d3ff"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#7a3dff"/></linearGradient><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d8ff"/></linearGradient><radialGradient id="lb" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#1c2a78"/><stop offset="1" stop-color="#0a1033"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#lb)" stroke="url(#lg)" stroke-width="4.500"/><circle cx="60" cy="60" r="49" fill="none" stroke="#27d3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 5"/><g transform="translate(0 8)"><path d="M36 48 C27 48 21 57 17.500 73 C15 86 18 93 25 93 C32 93 36 84 42 80.500 C47 77.500 52 77.500 60 77.500 C68 77.500 73 77.500 78 80.500 C84 84 88 93 95 93 C102 93 105 86 102.500 73 C99 57 93 48 84 48 C74 46 66 46 60 46 C54 46 46 46 36 48 Z" fill="url(#lg)"/><path d="M36 50 C29 51 24.500 58 21.500 72" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-linecap="round"/><g fill="#0a1033"><rect x="31" y="60" width="13" height="4.500" rx="1.500"/><rect x="35.200" y="55.800" width="4.500" height="13" rx="1.500"/><circle cx="85" cy="56" r="3.200"/><circle cx="85" cy="70" r="3.200"/><circle cx="78" cy="63" r="3.200"/><circle cx="92" cy="63" r="3.200"/></g></g><g stroke="url(#lw)" stroke-width="9" stroke-linecap="round" fill="none"><path d="M44 19 L60 40"/><path d="M76 19 L60 40"/><path d="M60 40 V58"/></g></svg><div class="wm"><b>YOUSEF</b><span>STORE</span></div></div>
   <div class="title">اختبر دراع البلايستيشن <em>في ثواني</em></div>
-  <div class="status" id="status"><i></i><span id="stxt">مستني الدراع</span></div>
+  <div class="hdr-r"><div class="bat link" id="bat" role="button" tabindex="0" title="ده مستوى الشحن بس، مش صحة البطارية"><svg viewBox="0 0 28 14" width="28" height="14"><rect x="0.8" y="0.8" width="23" height="12.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="4.5" width="2.2" height="5" rx="1" fill="currentColor"/><rect id="bat-fill" x="2.5" y="2.5" width="0" height="9" rx="1.6" fill="#2ee59d"/><path id="bat-bolt" d="M13 2.5 L8.500 8 H12 L11 11.500 L16 6 H12.500 Z" fill="#fff" style="display:none"/></svg><span id="bat-tx">اربط عشان تشوف الشحن</span></div><div class="status" id="status"><i></i><span id="stxt">مستني الدراع</span></div></div>
 </header>
 <div class="main">
   <div class="stage">
@@ -196,15 +226,15 @@ button:active{transform:scale(.96)}
     </g>
   </svg>
     <div class="hint" id="hint">وصّل الدراع بكابل USB أو بلوتوث ودوس أي زرار. الفحص على جهازك ومفيش بيانات بتتبعت.</div>
+    <div class="hint chg" id="chg" style="display:none"></div>
     <div class="hint" id="pad-name" style="display:none"></div>
   </div>
   <section class="panel p-prog">
-    <h2>المعايرة</h2>
-    <p class="big" id="cal-msg">سيب العصيان من غير لمس ودوس ابدأ.</p>
+    <h2>معايرة المركز</h2>
+    <p class="big" id="cal-msg">وصّل الدراع بكابل USB ودوس الزرار.</p>
     <div class="prog"><div id="cal-bar"></div></div>
-    <div class="calres"><span class="chip idle" id="cal-l">L ---</span><span class="chip idle" id="cal-r">R ---</span></div>
-    <div class="btns"><button class="reset" id="cal-btn">ابدأ المعايرة</button></div>
-    <p class="note">بياخد 3 ثواني ويصحح المركز على الصفحة بس، مش بيغيّر الدراع نفسه.</p>
+    <div class="btns" style="margin-top:8px"><button class="calgo" id="cal-btn">معايرة المركز</button></div>
+    <p class="warn">⚠ بتكتب في ذاكرة الدراع، جرّب على دراع احتياطي الأول. USB فقط، كروم أو إيدج. PS4 وPS5.</p>
   </section>
   <section class="panel p-drift">
     <h2>الدريفت (العصيان)</h2>
@@ -254,23 +284,6 @@ button:active{transform:scale(.96)}
       var k;
       for(k=0;k<18;k++){var b=p.buttons[k],e=els[k];if(!e)continue;e.setAttribute('class','btn'+((b&&b.pressed)?' on':''))}
       var a=p.axes,raw=[a[0]||0,a[1]||0,a[2]||0,a[3]||0];
-      if(cal.run){
-        var el=performance.now()-cal.t0;cal.n++;
-        for(k=0;k<4;k++){cal.s[k]+=raw[k];cal.mx[k]=Math.max(cal.mx[k],raw[k]);cal.mn[k]=Math.min(cal.mn[k],raw[k])}
-        $('cal-bar').style.width=Math.min(100,el/30)+'%';
-        if(el>=3000){
-          cal.run=false;var av=cal.s.map(function(x){return x/cal.n});
-          var moved=false;for(k=0;k<4;k++){if(cal.mx[k]-cal.mn[k]>0.3)moved=true}
-          $('cal-btn').textContent='أعد المعايرة';
-          if(moved){$('cal-msg').textContent='العصيان اتحركت وقت القياس. سيبهم ثابتين وأعد المعايرة.';$('cal-l').className='chip idle';$('cal-l').textContent='L ---';$('cal-r').className='chip idle';$('cal-r').textContent='R ---'}
-          else{
-            off=av;var dl=Math.hypot(av[0],av[1]),dr=Math.hypot(av[2],av[3]);
-            calChip($('cal-l'),'L',dl);calChip($('cal-r'),'R',dr);
-            $('cal-msg').textContent=(dl>LIMIT||dr>LIMIT)?'✓ تمت المعايرة على الصفحة. الانحراف كبير والعصا محتاجة صيانة.':((dl>0.04||dr>0.04)?'✓ تمت المعايرة على الصفحة. المركز اتصحح.':'✓ تمت المعايرة. المركز سليم.');
-            peaks={lx:0,ly:0,rx:0,ry:0};
-          }
-        }
-      }
       var lx=raw[0]-off[0],ly=raw[1]-off[1],rx=raw[2]-off[2],ry=raw[3]-off[3];
       $('capL').style.transform='translate('+(lx*13)+'px,'+(ly*13)+'px)';
       $('capR').style.transform='translate('+(rx*13)+'px,'+(ry*13)+'px)';
@@ -290,11 +303,6 @@ button:active{transform:scale(.96)}
     requestAnimationFrame(tick);
   }
   $('reset').addEventListener('click',function(){peaks={lx:0,ly:0,rx:0,ry:0}});
-  $('cal-btn').addEventListener('click',function(){
-    if(!getPad()){$('cal-msg').textContent='وصّل الدراع ودوس أي زرار الأول.';return}
-    off=[0,0,0,0];cal={run:true,t0:performance.now(),n:0,s:[0,0,0,0],mx:[-2,-2,-2,-2],mn:[2,2,2,2]};
-    $('cal-msg').textContent='سيب العصيان ثابتين... بيقيس دلوقتي.';$('cal-bar').style.width='0%';
-  });
   function buzz(s,w){var p=getPad(),a=p&&p.vibrationActuator;
     if(a&&a.playEffect){$('buzz-note').textContent='الدراع المفروض يهز ثانية ونص.';
       a.playEffect('dual-rumble',{duration:1500,strongMagnitude:s,weakMagnitude:w}).catch(function(){$('buzz-note').textContent='الاهتزاز مااشتغلش. جرّب كابل USB على كروم.'})}
@@ -302,6 +310,201 @@ button:active{transform:scale(.96)}
   $('buzz-soft').addEventListener('click',function(){buzz(0.2,0.9)});
   $('buzz-strong').addEventListener('click',function(){buzz(1,1)});
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* ---- Stick-centre calibration over WebHID ----
+ * Derived from dualshock-tools (https://github.com/dualshock-tools/dualshock-tools.github.io),
+ * MIT License, Copyright (c) 2024 the_al. Credits: the_al, Mathias Malmqvist.
+ * Only the stick-centre calibration flow for DualShock 4 (054c:05c4, 054c:09cc)
+ * and DualSense (054c:0ce6) is ported here, with the same genuine-device checks.
+ */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var FILTERS=[{vendorId:0x054c,productId:0x05c4},{vendorId:0x054c,productId:0x09cc},{vendorId:0x054c,productId:0x0ce6}];
+  var st={dev:null,kind:null,ready:false,busy:false,len:0};
+  var supported=function(d){return d.vendorId===0x054c&&(d.productId===0x05c4||d.productId===0x09cc||d.productId===0x0ce6)};
+  var batEl=$('bat'),batTx=$('bat-tx'),batFill=$('bat-fill'),batBolt=$('bat-bolt');
+  function batSet(mode,pct,chg){
+    batEl.className='bat '+mode;
+    if(mode==='ok'){var c=pct>40?'#2ee59d':(pct>20?'#ffb020':'#ff4d6a');batFill.setAttribute('width',Math.max(1,Math.round(pct*0.2)));batFill.setAttribute('fill',c);batTx.textContent='الشحن '+pct+'%'+(chg?' (بيشحن)':'');batBolt.style.display=chg?'':'none'}
+    else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='اربط عشان تشوف الشحن'}
+    else if(mode==='wait'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='بيقرا الشحن...'}
+    else if(mode==='na'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='الشحن مش متاح بالتوصيلة دي'}
+  }
+  function parseBattery(kind,e){
+    var d=e.data,n=d.byteLength,id=e.reportId,o=-1,usb=false;
+    if(n===63){o=(kind==='ds5')?52:29;usb=true}   /* USB */
+    else if(n===77&&kind==='ds4'&&id===0x11)o=31; /* Bluetooth, full report */
+    else if(n===77&&kind==='ds5'&&id===0x31)o=53; /* Bluetooth, full report */
+    if(o<0||o>=n)return null;
+    var b=d.getUint8(o),lvl=0,raw=0,state='';
+    if(kind==='ds4'){var dat=b&15,cable=((b>>4)&1)===1;raw=dat;
+      if(cable){if(dat<10){lvl=Math.min(dat*10+5,100);state='charging'}else if(dat===10){lvl=100;state='charging'}else if(dat===11){lvl=100;state='full'}else{state='error'}}
+      else{lvl=dat<10?dat*10+5:100;state='notcharging'}}
+    else{var c=b&15,s=b>>4;raw=c;
+      if(s===0){lvl=Math.min(c*10+5,100);state='notcharging'}
+      else if(s===1){lvl=Math.min(c*10+5,100);state='charging'}
+      else if(s===2){lvl=100;state='full'}
+      else state='error'}
+    return {pct:lvl,chg:state==='charging',usb:usb,state:state,raw:raw}}
+  /* charging diagnosis (USB only) */
+  var WIN=90000,diag={key:'',t0:0,start:0,max:0,min:99,since:0,last:null};
+  var chgEl=$('chg');
+  function chgShow(cls,txt){chgEl.style.display='';chgEl.className='hint chg '+cls;chgEl.textContent=txt}
+  var HINT=' ممكن عطل في دايرة الشحن أو البطارية أو بورت USB (تلميح مش تشخيص أكيد).';
+  function chgRender(){
+    var r=diag.last;if(!r||!r.usb){chgEl.style.display='none';return}
+    var now=Date.now(),key=r.state;
+    if(diag.key!==key){diag={key:key,t0:now,start:r.raw,max:r.raw,min:r.raw,since:now,last:r}}
+    diag.last=r;diag.max=Math.max(diag.max,r.raw);diag.min=Math.min(diag.min,r.raw);
+    if(r.state==='full'){chgShow('ok','حالة الشحن: ممتلئ ✓ ('+r.pct+'%)');return}
+    if(r.state==='charging'){
+      var el=now-diag.t0;
+      if(el<WIN){chgShow('ok','حالة الشحن: بيشحن ⚡ '+r.pct+'% • بيراقب الزيادة، فاضل '+Math.ceil((WIN-el)/1000)+' ثانية من '+(WIN/1000));return}
+      if(diag.max>diag.start)chgShow('ok','✓ الشحن بيزيد (فرق '+((diag.max-diag.start)*10)+'% في '+(WIN/1000)+' ثانية). الدراع بيشحن عادي.');
+      else chgShow('warn','النسبة ثابتة على '+r.pct+'% بعد '+(WIN/1000)+' ثانية. القياس بخطوات 10% فممكن يحتاج دقايق أكتر. لو فضلت ثابتة فترة طويلة:'+HINT);
+      return}
+    /* notcharging / error: wait 5s so a momentary state does not trigger the hint */
+    if(now-diag.since<5000){chgShow('warn','حالة الشحن: بيتأكد...');return}
+    if(r.state==='error')chgShow('bad','حالة الشحن: الدراع بيبلّغ عن خطأ في الشحن.'+HINT);
+    else chgShow('bad','حالة الشحن: مش بيشحن وهو متوصل USB.'+HINT)}
+  setInterval(chgRender,500);
+  var lastBat=0,seen=0;
+  function onInput(e){
+    st.len=e.data.byteLength;seen++;
+    var r=parseBattery(st.kind,e);diag.last=r;
+    var now=Date.now();if(now-lastBat<700)return;lastBat=now;
+    if(r)batSet('ok',r.pct,r.chg);else batSet('na')}
+  async function attach(dev){
+    if(st.dev&&st.dev!==dev){try{st.dev.oninputreport=null}catch(x){}}
+    if(!dev.opened)await dev.open();
+    st.dev=dev;st.kind=dev.productId===0x0ce6?'ds5':'ds4';st.len=0;st.ready=false;
+    batSet('wait');dev.oninputreport=onInput}
+  async function autoAttach(){
+    if(!navigator.hid){batEl.style.display='none';return}
+    try{var l=(await navigator.hid.getDevices()).filter(supported);if(l.length===1)await attach(l[0]);else batSet('link')}catch(x){batSet('link')}}
+  if(navigator.hid){
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;batSet('link')}});
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev)attach(e.device).catch(function(){})});
+  }
+  batEl.addEventListener('click',async function(){
+    if(!navigator.hid||(st.dev&&st.dev.opened))return;
+    try{var l=await navigator.hid.requestDevice({filters:FILTERS});if(l.length)await attach(l[0])}catch(x){batSet('link')}});
+  autoAttach();
+  var msg=$('cal-msg'),bar=$('cal-bar'),btn=$('cal-btn');
+  function say(t,cls){msg.textContent=t;msg.className='big'+(cls?' '+cls:'')}
+  function prog(p){bar.style.width=p+'%'}
+  function withTimeout(p,ms,label){var t;return Promise.race([p,new Promise(function(_,rej){t=setTimeout(function(){rej(new Error(label+' timeout'))},ms)})]).then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}
+  function allocReq(dev,id,data){
+    var fr=dev.collections[0].featureReports,it=null;
+    for(var i=0;i<fr.length;i++){if(fr[i].reportId===id){it=fr[i].items&&fr[i].items[0];break}}
+    var max=(it&&it.reportCount)||data.length,out=new Uint8Array(max);
+    out.set(data.slice(0,Math.min(data.length,max)));return out}
+  function send(id,data){return st.dev.sendFeatureReport(id,Array.isArray(data)?allocReq(st.dev,id,data):data)}
+  function recv(id,ms){var p=st.dev.receiveFeatureReport(id);return ms?withTimeout(p,ms,'report 0x'+id.toString(16)):p}
+  function u32(v){return v.getUint32(0,false)}
+
+  async function waitInput(){
+    var t0=Date.now();while(!st.len&&Date.now()-t0<4000)await sleep(100);
+    if(!st.len)throw new Error('no input');return st.len}
+
+  async function checkDS4(){
+    var v=await recv(0xa3,2000);
+    if(v.getUint8(0)!==0xa3||v.buffer.byteLength<49)throw new Error('clone');
+    try{await recv(0x81,1000)}catch(e){throw new Error('clone')}
+  }
+  async function checkDS5(){
+    var v=await recv(0x20,2000);
+    if(v.getUint8(0)!==0x20||v.buffer.byteLength!==64)throw new Error('info');
+    var d=new TextDecoder().decode(v.buffer.slice(1,12));
+    if(/ 2020| 2021/.test(d))throw new Error('oldfw');
+    var y=parseInt(d.trim().slice(-4),10);
+    if(y>new Date().getFullYear())throw new Error('clone');
+    await send(0x80,[12,2]);await sleep(100);
+    var m=await recv(0x81,2000);
+    if(m.getUint8(0)!==129||m.getUint8(1)!==12||(m.getUint8(2)!==2&&m.getUint8(2)!==4)||m.getUint8(3)!==2)throw new Error('clone');
+  }
+
+  var P={
+    ds4:{
+      begin:async function(){await send(0x90,[1,1,1]);await sleep(200);var a=await recv(0x91),b=await recv(0x92);if(u32(a)!==0x91010101||u32(b)!==0x920101ff)throw new Error('begin')},
+      sample:async function(){await send(0x90,[3,1,1]);await sleep(200);var a=await recv(0x91),b=await recv(0x92);if(u32(a)!==0x91010101||u32(b)!==0x920101ff)throw new Error('sample')},
+      end:async function(){await send(0x90,[2,1,1]);await sleep(200);var a=await recv(0x91),b=await recv(0x92);if(u32(a)!==0x91010102||u32(b)!==0x92010101)throw new Error('end')},
+      save:async function(){await send(0xa0,[10,2,0x3e,0x71,0x7f,0x89]);await send(0xa0,[10,1,0])}
+    },
+    ds5:{
+      begin:async function(){await send(0x82,[1,1,1]);var a=await recv(0x83);if(u32(a)!==0x83010101)throw new Error('begin')},
+      sample:async function(){await send(0x82,[3,1,1]);var a=await recv(0x83);if(u32(a)!==0x83010101)throw new Error('sample')},
+      end:async function(){await send(0x82,[2,1,1]);var a=await recv(0x83);if(u32(a)!==0x83010102)throw new Error('end')},
+      save:async function(){await send(0x80,[3,2,101,50,64,12]);await recv(0x81);await send(0x80,[3,1]);await recv(0x81)}
+    }
+  };
+
+  function padAxes(){var l=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<l.length;i++){if(l[i]&&l[i].connected)return l[i].axes}return null}
+  function sticksCentered(){var a=padAxes();if(!a)return true;for(var i=0;i<4;i++){if(Math.abs(a[i]||0)>0.35)return false}return true}
+
+  async function closeDev(){st.ready=false}
+
+  function reason(e){
+    var m=(e&&e.message)||'';
+    if(m==='clone')return 'الدراع ده شكله مش أصلي (كلون). المعايرة متوقفة عشان الأمان.';
+    if(m==='oldfw')return 'فيرموير دراع PS5 قديم. حدّثه الأول وبعدين جرّب.';
+    if(m==='no input')return 'مفيش بيانات جاية من الدراع. وصّله بكابل USB.';
+    return null}
+
+  async function connect(){
+    if(!navigator.hid){say('المتصفح ده مش بيدعم WebHID. افتح الصفحة من كمبيوتر على جوجل كروم أو إيدج.','err');return}
+    st.busy=true;btn.disabled=true;prog(0);say('اختار الدراع من النافذة اللي ظهرت...');
+    try{
+      if(!st.dev||!st.dev.opened){
+        var devs=await navigator.hid.requestDevice({filters:FILTERS});
+        if(!devs||!devs.length){say('ماتم اختيار أي دراع.');return}
+        await attach(devs[0])}
+      var len=await waitInput();
+      if(len!==63){say('الدراع متوصل بلوتوث. المعايرة بتشتغل بكابل USB بس. وصّله بكابل وجرّب تاني.','err');return}
+      say('بفحص الدراع...');prog(10);
+      if(st.kind==='ds5'){await checkDS5()}else{await checkDS4()}
+      st.ready=true;prog(0);
+      say('الدراع جاهز ('+(st.kind==='ds5'?'PS5 DualSense':'PS4 DualShock 4')+'). سيب العصيان في النص من غير لمس ودوس تأكيد.','ok');
+      btn.textContent='تأكيد وابدأ المعايرة';
+    }catch(e){
+      await closeDev();btn.textContent='معايرة المركز';prog(0);
+      say(reason(e)||'ماقدرتش أتصل بالدراع. وصّله بكابل USB وجرّب تاني.','err')
+    }finally{st.busy=false;btn.disabled=false}
+  }
+
+  async function run(){
+    if(!sticksCentered()){say('العصيان مش في النص. سيبهم من غير لمس وجرّب تاني.','err');return}
+    st.busy=true;btn.disabled=true;var wrote=false,stage='before';
+    var api=P[st.kind];
+    try{
+      say('بيقيس... سيب العصيان ثابتين.');prog(15);
+      await api.begin();prog(30);
+      for(var i=0;i<5;i++){
+        await sleep(100);
+        if(!sticksCentered())throw new Error('moved');
+        await api.sample();prog(30+Math.round((i+1)/5*45));
+      }
+      prog(85);stage='write';
+      await api.end();wrote=true;
+      say('بيحفظ في ذاكرة الدراع...');prog(92);stage='save';
+      await api.save();prog(100);
+      say('✓ تمت المعايرة والحفظ في الدراع. افصل الكابل وشبّكه تاني، وبعدها جرّب الدريفت.','ok');
+    }catch(e){
+      prog(0);
+      if(e&&e.message==='moved')say('✗ العصيان اتحركت وقت القياس. ماحصلش أي تغيير في الدراع. جرّب تاني.','err');
+      else if(stage==='before'||stage==='write')say('✗ فشلت المعايرة قبل الحفظ. الدراع زي ما هو ومفيش حاجة اتكتبت.','err');
+      else say('✗ المعايرة اتقاست لكن الحفظ ممكن مايكونش تم. افصل الدراع وشبّكه وجرّب تاني.','err');
+    }finally{
+      await closeDev();btn.textContent='معايرة المركز';btn.disabled=false;st.busy=false}
+  }
+
+  btn.addEventListener('click',function(){
+    if(st.busy)return;
+    if(st.ready)run();else connect();
+  });
 })();
 </script>
 </body>
