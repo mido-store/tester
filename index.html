@@ -58,7 +58,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 .pad{position:relative;flex:1;min-height:0;width:100%;margin:6px auto 0;animation:float 5s ease-in-out infinite;overflow:visible}
 @keyframes float{50%{transform:translateY(-6px)}}
 .hint{position:relative;text-align:center;color:var(--mut);font-size:13px;padding:2px 10px 10px}
-.btn{fill:var(--f,#1a2147);stroke:#3a4685;stroke-width:1.5;transition:fill .08s,filter .08s,stroke .15s}
+.btn{fill:rgba(255,255,255,.02);stroke:#e4eaff;stroke-width:2.2;transition:fill .08s,stroke .12s}
 .btn.on{fill:var(--c,#2f7bff)!important;stroke:#fff}
 .glyph{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .glyphtxt{font:700 15px "Segoe UI",Arial,sans-serif;fill:#7f8cc2;pointer-events:none;text-anchor:middle}
@@ -80,12 +80,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 .calgo:disabled{opacity:.55;cursor:wait;transform:none}
 .warn{color:#ffb020;font-size:11.5px;margin-top:8px;line-height:1.4}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
-.sticks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sticks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sbox{text-align:center}
-.pos{position:relative;width:78px;height:78px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle,#0a1030,#0e1738);border:1px solid var(--line)}
+.pos{position:relative;width:100px;height:100px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle,#0a1030,#0e1738);border:1px solid var(--line)}
 .pos:before,.pos:after{content:"";position:absolute;background:#233063}
 .pos:before{left:50%;top:6%;bottom:6%;width:1px}.pos:after{top:50%;left:6%;right:6%;height:1px}
-.pos i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:translate(-50%,-50%);left:50%;top:50%}
+.pos i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--cyan);transform:translate(-50%,-50%);left:50%;top:50%}
 .sbox small{display:block;color:var(--mut);font-size:11px;direction:ltr}
 .chip{display:inline-block;white-space:nowrap;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .chip.ok{background:rgba(46,229,157,.15);color:var(--ok)}.chip.bad{background:rgba(255,77,106,.15);color:var(--bad)}.chip.idle{background:rgba(255,255,255,.07);color:var(--mut)}
@@ -108,7 +108,7 @@ button:active{transform:scale(.96)}
  .panel h2{font-size:12.5px;margin-bottom:5px}
  .big{font-size:11.5px;margin-bottom:5px}.calres{margin:5px 0 0}.p-prog .reset{display:inline-block}
  .note,.sbox small{display:none}.warn{font-size:10.5px;margin-top:5px;line-height:1.3}.bat{font-size:11px;padding:5px 9px;gap:5px}.bat svg{width:22px;height:11px}.status{font-size:11.5px;padding:5px 9px}
- .pos{width:48px;height:48px;margin-bottom:3px}.pos i{width:8px;height:8px}
+ .pos{width:84px;height:84px;margin-bottom:3px}.pos i{width:10px;height:10px}
  .sticks{gap:6px}.reset{display:none}
  .row{margin:4px 0;font-size:12px}.row .v{width:34px}
  .btns{gap:6px}button{padding:7px 8px;font-size:12px;flex:1}
@@ -119,12 +119,16 @@ button:active{transform:scale(.96)}
  .wrap{padding:6px 10px;gap:6px}
  .main{grid-template-columns:200px 1fr 200px;gap:8px}
  .panel{padding:8px 10px;border-radius:14px}.note,.sbox small{display:none}
- .pos{width:52px;height:52px}.reset{display:none}.big{margin-bottom:4px}
+ .pos{width:64px;height:64px}.reset{display:none}.big{margin-bottom:4px}
  .title{display:none}.brand svg{width:34px;height:34px}.wm b{font-size:17px}.wm span{font-size:8px}
  .hint{padding-bottom:4px;font-size:11px}
 }
 @media(max-height:520px){.panel h2{font-size:12px;margin-bottom:4px}.big{font-size:11px;margin-bottom:4px}.calgo{padding:6px 8px;font-size:12px}.warn{font-size:9.5px;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.bat.link{background:linear-gradient(90deg,#ff9f1c,#ffcf4a)!important;color:#1a1200!important;border-color:#ffcf4a!important;font-weight:800;animation:permpulse 1.4s ease-in-out infinite}
+.bat.err{border-color:var(--bad)!important;color:var(--bad)}
+@keyframes permpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,40,.7)}50%{box-shadow:0 0 0 10px rgba(255,190,40,0)}}
 </style>
 </head>
 <body>
@@ -153,99 +157,74 @@ button:active{transform:scale(.96)}
       <clipPath id="clR2"><path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z"/></clipPath>
       <clipPath id="shellclip"><path d="M268 140 C222 144 192 160 174 198 C152 244 134 322 126 380 C121 424 130 450 160 453 C190 456 210 439 226 407 C240 379 254 362 280 356 C312 349 352 347 400 347 C448 347 488 349 520 356 C546 362 560 379 574 407 C590 439 610 456 640 453 C670 450 679 424 674 380 C666 322 648 244 626 198 C608 160 578 144 532 140 C482 136 318 136 268 140 Z"/></clipPath>
     </defs>
-    <ellipse cx="400" cy="486" rx="250" ry="11" fill="#000" opacity=".5" filter="url(#soft)"/>
 
     <!-- triggers -->
-    <path d="M198 96 C198 60 228 46 264 46 C294 46 314 56 320 96 Z" fill="#22305e" fill-opacity=".55" stroke="#8fa0cc" stroke-width="1.5"/>
+    <path d="M198 96 C198 60 228 46 264 46 C294 46 314 56 320 96 Z" fill="none" stroke="#e4eaff" stroke-width="2.2"/>
     <rect id="l2f" x="190" y="96" width="140" height="0" fill="#27d3ff" clip-path="url(#clL2)"/>
-    <path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z" fill="#22305e" fill-opacity=".55" stroke="#8fa0cc" stroke-width="1.5"/>
+    <path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z" fill="none" stroke="#e4eaff" stroke-width="2.2"/>
     <rect id="r2f" x="470" y="96" width="140" height="0" fill="#27d3ff" clip-path="url(#clR2)"/>
-    <text class="glyphtxt" x="259" y="84" style="fill:#3a4573;font-size:14px">L2</text><text class="glyphtxt" x="541" y="84" style="fill:#3a4573;font-size:14px">R2</text>
+    <text class="glyphtxt" x="259" y="84" style="fill:#aab6dd;font-size:14px">L2</text><text class="glyphtxt" x="541" y="84" style="fill:#aab6dd;font-size:14px">R2</text>
 
     <!-- bumpers -->
-    <path class="btn" data-i="4" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".75" d="M172 136 C180 110 218 100 264 102 L320 106 C328 108 328 120 318 122 L210 133 C194 135 180 142 172 136 Z"/>
-    <path class="btn" data-i="5" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".75" d="M628 136 C620 110 582 100 536 102 L480 106 C472 108 472 120 482 122 L590 133 C606 135 620 142 628 136 Z"/>
-    <text class="glyphtxt" x="242" y="122" style="font-size:12px;fill:#7f92c4">L1</text><text class="glyphtxt" x="558" y="122" style="font-size:12px;fill:#7f92c4">R1</text>
-
-    <!-- internals (seen through clear shell) -->
-    <g>
-      <rect x="256" y="152" width="288" height="196" rx="24" fill="url(#pcb)" stroke="#2e4d85" stroke-width="1.5"/>
-      <g stroke="#3f6db4" stroke-width="1.4" opacity=".65" fill="none">
-        <path d="M272 180 H340 M272 200 H320 M460 180 H528 M480 200 H528"/>
-        <path d="M280 320 H360 M440 320 H520"/>
-        <path d="M300 240 V300 M500 240 V300"/>
-      </g>
-      <g fill="none" stroke="#45639c" stroke-width="1.5"><circle cx="282" cy="172" r="5"/><circle cx="518" cy="172" r="5"/><circle cx="296" cy="330" r="5"/><circle cx="504" cy="330" r="5"/></g>
-      <rect x="338" y="250" width="124" height="44" rx="6" fill="#0d1734" stroke="#3a5a94" stroke-width="1.5"/>
-      <rect x="344" y="256" width="112" height="8" rx="3" fill="#1c2c58"/>
-      <text x="400" y="282" text-anchor="middle" style="font:600 11px 'Segoe UI',Arial;fill:#6f86b8">Li-ion 1000mAh</text>
-      <path d="M362 152 C362 136 438 136 438 152" fill="none" stroke="#d8b04a" stroke-width="7" opacity=".45"/>
-      <g><circle cx="192" cy="372" r="27" fill="#0c1430" stroke="#3a5a94" stroke-width="1.5"/><circle cx="192" cy="372" r="11" fill="#16224a"/><rect x="186" y="342" width="12" height="16" rx="3" fill="#22335f"/></g>
-      <g><circle cx="608" cy="372" r="27" fill="#0c1430" stroke="#3a5a94" stroke-width="1.5"/><circle cx="608" cy="372" r="11" fill="#16224a"/><rect x="602" y="342" width="12" height="16" rx="3" fill="#22335f"/></g>
-    </g>
+    <path class="btn" data-i="4" style="--c:#27d3ff" d="M172 136 C180 110 218 100 264 102 L320 106 C328 108 328 120 318 122 L210 133 C194 135 180 142 172 136 Z"/>
+    <path class="btn" data-i="5" style="--c:#27d3ff" d="M628 136 C620 110 582 100 536 102 L480 106 C472 108 472 120 482 122 L590 133 C606 135 620 142 628 136 Z"/>
+    <text class="glyphtxt" x="242" y="122" style="font-size:12px;fill:#aab6dd">L1</text><text class="glyphtxt" x="558" y="122" style="font-size:12px;fill:#aab6dd">R1</text>
 
     <!-- clear shell -->
-    <g filter="url(#sh)">
-      <path d="M268 140 C222 144 192 160 174 198 C152 244 134 322 126 380 C121 424 130 450 160 453 C190 456 210 439 226 407 C240 379 254 362 280 356 C312 349 352 347 400 347 C448 347 488 349 520 356 C546 362 560 379 574 407 C590 439 610 456 640 453 C670 450 679 424 674 380 C666 322 648 244 626 198 C608 160 578 144 532 140 C482 136 318 136 268 140 Z" fill="#9fc4ef" fill-opacity=".13" stroke="#b7d4f5" stroke-opacity=".55" stroke-width="2"/>
+    <g>
+      <path d="M268 140 C222 144 192 160 174 198 C152 244 134 322 126 380 C121 424 130 450 160 453 C190 456 210 439 226 407 C240 379 254 362 280 356 C312 349 352 347 400 347 C448 347 488 349 520 356 C546 362 560 379 574 407 C590 439 610 456 640 453 C670 450 679 424 674 380 C666 322 648 244 626 198 C608 160 578 144 532 140 C482 136 318 136 268 140 Z" fill="none" stroke="#e4eaff" stroke-width="2.6" stroke-linejoin="round"/>
     </g>
-    <g clip-path="url(#shellclip)">
-      <ellipse cx="400" cy="136" rx="300" ry="54" fill="url(#gloss)"/>
-      <path d="M150 372 C156 420 176 444 204 440" fill="none" stroke="#b7d4f5" stroke-opacity=".3" stroke-width="2.5"/>
-      <path d="M650 372 C644 420 624 444 596 440" fill="none" stroke="#b7d4f5" stroke-opacity=".3" stroke-width="2.5"/>
-      <path d="M236 352 C262 344 330 340 400 340 C470 340 538 344 564 352" fill="none" stroke="#b7d4f5" stroke-opacity=".18" stroke-width="1.5"/>
-    </g>
-
     <!-- lightbar (top edge) -->
-    <rect x="332" y="122" width="136" height="11" rx="5.500" fill="url(#lbar)" stroke="#7fe9ff" stroke-opacity=".6" stroke-width="1"/>
+    <rect x="332" y="122" width="136" height="11" rx="5.500" fill="none" stroke="#e4eaff" stroke-width="1.8"/>
     
     <!-- touchpad -->
-    <path class="btn" data-i="17" style="--c:#2f7bff;--f:url(#touch);stroke:#46589c" d="M312 152 H488 Q498 152 498 162 L493 228 Q492 238 482 238 H318 Q308 238 307 228 L302 162 Q302 152 312 152 Z"/>
-    <path d="M310 154 H490" stroke="url(#edge)" stroke-width="2.500" stroke-linecap="round" opacity=".35" pointer-events="none"/>
+    <path class="btn" data-i="17" style="--c:#2f7bff" d="M312 152 H488 Q498 152 498 162 L493 228 Q492 238 482 238 H318 Q308 238 307 228 L302 162 Q302 152 312 152 Z"/>
+    
 
     <!-- share / options -->
-    <rect class="btn" data-i="8" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".8" x="272" y="152" width="16" height="32" rx="8" transform="rotate(-7 280 168)"/>
-    <rect class="btn" data-i="9" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".8" x="512" y="152" width="16" height="32" rx="8" transform="rotate(7 520 168)"/>
-    <text class="glyphtxt" x="252" y="150" style="font-size:10px;fill:#5f72ab">SHARE</text>
-    <text class="glyphtxt" x="548" y="150" style="font-size:10px;fill:#5f72ab">OPTIONS</text>
+    <rect class="btn" data-i="8" style="--c:#27d3ff" x="272" y="152" width="16" height="32" rx="8" transform="rotate(-7 280 168)"/>
+    <rect class="btn" data-i="9" style="--c:#27d3ff" x="512" y="152" width="16" height="32" rx="8" transform="rotate(7 520 168)"/>
+    <text class="glyphtxt" x="252" y="150" style="font-size:10px;fill:#aab6dd">SHARE</text>
+    <text class="glyphtxt" x="548" y="150" style="font-size:10px;fill:#aab6dd">OPTIONS</text>
 
     <!-- dpad -->
     <g transform="translate(228 232)">
-      <circle r="60" fill="url(#well)" fill-opacity=".85" stroke="#2a356d" stroke-width="1.5"/>
-      <path class="btn" data-i="12" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-14 -8 L-14 -42 Q-14 -50 -6 -50 L6 -50 Q14 -50 14 -42 L14 -8 L0 6 Z"/>
-      <path class="btn" data-i="13" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-14 8 L0 -6 L14 8 L14 42 Q14 50 6 50 L-6 50 Q-14 50 -14 42 Z"/>
-      <path class="btn" data-i="14" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-8 -14 L-42 -14 Q-50 -14 -50 -6 L-50 6 Q-50 14 -42 14 L-8 14 L6 0 Z"/>
-      <path class="btn" data-i="15" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M8 -14 L42 -14 Q50 -14 50 -6 L50 6 Q50 14 42 14 L8 14 L-6 0 Z"/>
-      <g fill="#5a679c" pointer-events="none"><path d="M0 -38 l-5 7 h10z"/><path d="M0 38 l-5 -7 h10z"/><path d="M-38 0 l7 -5 v10z"/><path d="M38 0 l-7 -5 v10z"/></g>
+      <circle r="60" fill="none" stroke="#e4eaff" stroke-width="2"/>
+      <path class="btn" data-i="12" style="--c:#2f7bff" d="M-14 -14 V-42 Q-14 -50 -6 -50 H6 Q14 -50 14 -42 V-14 Z"/>
+      <path class="btn" data-i="13" style="--c:#2f7bff" d="M-14 14 V42 Q-14 50 -6 50 H6 Q14 50 14 42 V14 Z"/>
+      <path class="btn" data-i="14" style="--c:#2f7bff" d="M-14 -14 H-42 Q-50 -14 -50 -6 V6 Q-50 14 -42 14 H-14 Z"/>
+      <path class="btn" data-i="15" style="--c:#2f7bff" d="M14 -14 H42 Q50 -14 50 -6 V6 Q50 14 42 14 H14 Z"/>
+      <rect x="-14" y="-14" width="28" height="28" fill="none" stroke="#e4eaff" stroke-width="2.2" pointer-events="none"/><g fill="#e4eaff" pointer-events="none"><path d="M0 -38 l-5 7 h10z"/><path d="M0 38 l-5 -7 h10z"/><path d="M-38 0 l7 -5 v10z"/><path d="M38 0 l-7 -5 v10z"/></g>
     </g>
 
     <!-- face buttons -->
     <g transform="translate(572 232)">
-      <circle r="64" fill="url(#well)" fill-opacity=".85" stroke="#2a356d" stroke-width="1.5"/>
-      <circle class="btn" data-i="3" style="--c:#2ee59d;--f:#101733" cx="0" cy="-42" r="21"/>
-      <path class="glyph" style="stroke:#2ee59d" d="M0 -53 L-9 -37 H9 Z"/>
-      <circle class="btn" data-i="1" style="--c:#ff4d6a;--f:#101733" cx="42" cy="0" r="21"/>
-      <circle class="glyph" style="stroke:#ff4d6a" cx="42" cy="0" r="9"/>
-      <circle class="btn" data-i="0" style="--c:#3b8bff;--f:#101733" cx="0" cy="42" r="21"/>
-      <path class="glyph" style="stroke:#3b8bff" d="M-8 34 L8 50 M8 34 L-8 50"/>
-      <circle class="btn" data-i="2" style="--c:#ff7be5;--f:#101733" cx="-42" cy="0" r="21"/>
-      <rect class="glyph" style="stroke:#ff7be5" x="-50" y="-8" width="16" height="16" rx="1"/>
+      <circle r="64" fill="none" stroke="#e4eaff" stroke-width="2"/>
+      <circle class="btn" data-i="3" style="--c:#2ee59d" cx="0" cy="-42" r="21"/>
+      <path class="glyph" style="stroke:#e4eaff" d="M0 -53 L-9 -37 H9 Z"/>
+      <circle class="btn" data-i="1" style="--c:#ff4d6a" cx="42" cy="0" r="21"/>
+      <circle class="glyph" style="stroke:#e4eaff" cx="42" cy="0" r="9"/>
+      <circle class="btn" data-i="0" style="--c:#3b8bff" cx="0" cy="42" r="21"/>
+      <path class="glyph" style="stroke:#e4eaff" d="M-8 34 L8 50 M8 34 L-8 50"/>
+      <circle class="btn" data-i="2" style="--c:#ff7be5" cx="-42" cy="0" r="21"/>
+      <rect class="glyph" style="stroke:#e4eaff" x="-50" y="-8" width="16" height="16" rx="1"/>
     </g>
 
     <!-- speaker holes -->
-    <g fill="#22305e"><circle cx="392" cy="300" r="1.8"/><circle cx="400" cy="300" r="1.8"/><circle cx="408" cy="300" r="1.8"/><circle cx="392" cy="308" r="1.8"/><circle cx="400" cy="308" r="1.8"/><circle cx="408" cy="308" r="1.8"/></g>
+    <g fill="#e4eaff"><circle cx="392" cy="300" r="1.8"/><circle cx="400" cy="300" r="1.8"/><circle cx="408" cy="300" r="1.8"/><circle cx="392" cy="308" r="1.8"/><circle cx="400" cy="308" r="1.8"/><circle cx="408" cy="308" r="1.8"/></g>
 
     <!-- PS button -->
-    <circle class="btn" data-i="16" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" cx="400" cy="334" r="17"/>
-    <text class="glyphtxt" x="400" y="340" style="font-size:15px;font-style:italic;fill:#8fa0cc">PS</text>
+    <circle class="btn" data-i="16" style="--c:#2f7bff" cx="400" cy="334" r="17"/>
+    <text class="glyphtxt" x="400" y="340" style="font-size:15px;font-style:italic;fill:#e4eaff">PS</text>
 
     <!-- sticks -->
     <g transform="translate(322 336)">
-      <circle r="45" fill="url(#well)" stroke="#2a356d" stroke-width="2"/>
-      <g class="cap" id="capL"><circle class="btn" data-i="10" style="--c:#27d3ff;--f:url(#stk);stroke:#5a679c" r="30"/><circle r="21" fill="none" stroke="#6c7aae" stroke-opacity=".6" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#6c7aae" stroke-opacity=".5" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
+      <circle r="45" fill="none" stroke="#e4eaff" stroke-width="2.4"/><circle r="38" fill="none" stroke="#e4eaff" stroke-width="1.6"/>
+      <g class="cap" id="capL"><circle class="btn" data-i="10" style="--c:#27d3ff" r="30"/><circle r="21" fill="none" stroke="#e4eaff" stroke-opacity=".9" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#e4eaff" stroke-opacity=".8" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
     </g>
     <g transform="translate(478 336)">
-      <circle r="45" fill="url(#well)" stroke="#2a356d" stroke-width="2"/>
-      <g class="cap" id="capR"><circle class="btn" data-i="11" style="--c:#27d3ff;--f:url(#stk);stroke:#5a679c" r="30"/><circle r="21" fill="none" stroke="#6c7aae" stroke-opacity=".6" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#6c7aae" stroke-opacity=".5" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
+      <circle r="45" fill="none" stroke="#e4eaff" stroke-width="2.4"/><circle r="38" fill="none" stroke="#e4eaff" stroke-width="1.6"/>
+      <g class="cap" id="capR"><circle class="btn" data-i="11" style="--c:#27d3ff" r="30"/><circle r="21" fill="none" stroke="#e4eaff" stroke-opacity=".9" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#e4eaff" stroke-opacity=".8" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
     </g>
   </svg>
     <div class="hint" id="hint">وصّل الدراع بكابل USB أو بلوتوث ودوس أي زرار. الفحص على جهازك ومفيش بيانات بتتبعت.</div>
@@ -345,7 +324,8 @@ button:active{transform:scale(.96)}
   function batSet(mode,pct,chg){
     batEl.className='bat '+mode;
     if(mode==='ok'){var c=pct>40?'#2ee59d':(pct>20?'#ffb020':'#ff4d6a');batFill.setAttribute('width',Math.max(1,Math.round(pct*0.2)));batFill.setAttribute('fill',c);batTx.textContent='الشحن '+pct+'%'+(chg?' (بيشحن)':'');batBolt.style.display=chg?'':'none'}
-    else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='اربط أول دراع (مرة واحدة بس)'}
+    else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='دوس هنا واختار الدراع (مرة واحدة بس) عشان الشحن يظهر لوحده'}
+    else if(mode==='err'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='مش قادر يفتح الدراع. اقفل أي برنامج بيستخدمه (Steam مثلاً) وافصل وصّل الكابل'}
     else if(mode==='plug'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='وصّل دراع والشحن هيظهر لوحده'}
     else if(mode==='wait'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='بيقرا الشحن...'}
     else if(mode==='na'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='الشحن مش متاح بالتوصيلة دي'}
@@ -396,7 +376,7 @@ button:active{transform:scale(.96)}
     if(ctest.run){chgStop();chgShow('warn','اتوقف الفحص قبل ما يخلص.');return}
     var r=diag.last;if(!r||!r.usb)return;
     if(r.state==='full'){chgShow('ok','الدراع ممتلئ ✓ مش هينفع نفحص الزيادة.');return}
-    if(r.pct>=90){chgShow('ok','البطارية شبه ممتلئة ('+r.pct+'%)، مش هينفع نحكم على الشحن. فرّغها شوية وجرّب.');return}
+    if(r.pct>=90){chgShow('ok','البطارية قربت تمتلئ ('+r.pct+'%) فمش هينفع نحكم على الشحن. السبب: أي بطارية قرب 100% بتبطّأ الشحن لوحدها فالنسبة بتثبت، والدراع بيقيس بخطوات 10% بس. جرّب على دراع بطاريته أقل من 80%.');return}
     ctest.run=true;ctest.done=false;ctest.t0=Date.now();ctest.samples=[];ctest.lastSamp=0;
     chgBtn.textContent='وقف الفحص';
   });
@@ -426,16 +406,18 @@ button:active{transform:scale(.96)}
   async function autoAttach(){
     if(!navigator.hid){batEl.style.display='none';return}
     try{var l=(await navigator.hid.getDevices()).filter(supported);
-      if(l.length){st.granted=true;await attach(l[0])}
-      else batSet(st.granted?'plug':'link')}catch(x){batSet(st.granted?'plug':'link')}}
+      if(l.length){st.granted=true;try{await attach(l[0])}catch(x){st.dev=null;batSet('err')}}
+      else if(!st.dev)batSet(st.granted?'plug':'link')}catch(x){if(!st.dev)batSet(st.granted?'plug':'link')}}
   if(navigator.hid){
     navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;autoAttach()}});
-    navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev){st.granted=true;attach(e.device).catch(function(){})}});
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev){st.granted=true;attach(e.device).catch(function(){st.dev=null;batSet('err')})}});
   }
   batEl.addEventListener('click',async function(){
     if(!navigator.hid||(st.dev&&st.dev.opened))return;
     try{var l=await navigator.hid.requestDevice({filters:FILTERS});if(l.length)await attach(l[0])}catch(x){batSet('link')}});
   autoAttach();
+  setInterval(function(){if(!st.dev&&navigator.hid)autoAttach()},2000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!st.dev&&navigator.hid)autoAttach()});
   var msg=$('cal-msg'),bar=$('cal-bar'),btn=$('cal-btn');
   function say(t,cls){msg.textContent=t;msg.className='big'+(cls?' '+cls:'')}
   function prog(p){bar.style.width=p+'%'}
