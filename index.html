@@ -133,74 +133,94 @@ button:active{transform:scale(.96)}
 <header>
   <div class="brand"><svg viewBox="0 0 120 120" aria-label="Yousef Store logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27d3ff"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#7a3dff"/></linearGradient><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d8ff"/></linearGradient><radialGradient id="lb" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#1c2a78"/><stop offset="1" stop-color="#0a1033"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#lb)" stroke="url(#lg)" stroke-width="4.500"/><circle cx="60" cy="60" r="49" fill="none" stroke="#27d3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 5"/><g transform="translate(0 8)"><path d="M36 48 C27 48 21 57 17.500 73 C15 86 18 93 25 93 C32 93 36 84 42 80.500 C47 77.500 52 77.500 60 77.500 C68 77.500 73 77.500 78 80.500 C84 84 88 93 95 93 C102 93 105 86 102.500 73 C99 57 93 48 84 48 C74 46 66 46 60 46 C54 46 46 46 36 48 Z" fill="url(#lg)"/><path d="M36 50 C29 51 24.500 58 21.500 72" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-linecap="round"/><g fill="#0a1033"><rect x="31" y="60" width="13" height="4.500" rx="1.500"/><rect x="35.200" y="55.800" width="4.500" height="13" rx="1.500"/><circle cx="85" cy="56" r="3.200"/><circle cx="85" cy="70" r="3.200"/><circle cx="78" cy="63" r="3.200"/><circle cx="92" cy="63" r="3.200"/></g></g><g stroke="url(#lw)" stroke-width="9" stroke-linecap="round" fill="none"><path d="M44 19 L60 40"/><path d="M76 19 L60 40"/><path d="M60 40 V58"/></g></svg><div class="wm"><b>YOUSEF</b><span>STORE</span></div></div>
   <div class="title">اختبر دراع البلايستيشن <em>في ثواني</em></div>
-  <div class="hdr-r"><div class="bat link" id="bat" role="button" tabindex="0" title="ده مستوى الشحن بس، مش صحة البطارية"><svg viewBox="0 0 28 14" width="28" height="14"><rect x="0.8" y="0.8" width="23" height="12.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="4.5" width="2.2" height="5" rx="1" fill="currentColor"/><rect id="bat-fill" x="2.5" y="2.5" width="0" height="9" rx="1.6" fill="#2ee59d"/><path id="bat-bolt" d="M13 2.5 L8.500 8 H12 L11 11.500 L16 6 H12.500 Z" fill="#fff" style="display:none"/></svg><span id="bat-tx">اربط عشان تشوف الشحن</span></div><div class="status" id="status"><i></i><span id="stxt">مستني الدراع</span></div></div>
+  <div class="hdr-r"><div class="bat link" id="bat" role="button" tabindex="0" title="ده مستوى الشحن بس، مش صحة البطارية"><svg viewBox="0 0 28 14" width="28" height="14"><rect x="0.8" y="0.8" width="23" height="12.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="4.5" width="2.2" height="5" rx="1" fill="currentColor"/><rect id="bat-fill" x="2.5" y="2.5" width="0" height="9" rx="1.6" fill="#2ee59d"/><path id="bat-bolt" d="M13 2.5 L8.500 8 H12 L11 11.500 L16 6 H12.500 Z" fill="#fff" style="display:none"/></svg><span id="bat-tx">اربط أول دراع (مرة واحدة بس)</span></div><button id="chg-btn" style="display:none;padding:6px 12px;font-size:12px;white-space:nowrap">فحص الشحن</button><div class="status" id="status"><i></i><span id="stxt">مستني الدراع</span></div></div>
 </header>
 <div class="main">
   <div class="stage">
-    <svg class="pad" id="pad" viewBox="90 30 620 460" preserveAspectRatio="xMidYMid meet" aria-label="PlayStation controller">
+    <svg class="pad" id="pad" viewBox="90 30 620 460" preserveAspectRatio="xMidYMid meet" aria-label="DualShock 4">
     <defs>
       <linearGradient id="shellg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e3e9f7"/><stop offset="1" stop-color="#a9b6d6"/></linearGradient>
-      <linearGradient id="panelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2347"/><stop offset=".55" stop-color="#0c1230"/><stop offset="1" stop-color="#070a1f"/></linearGradient>
-      <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27d3ff" stop-opacity="0"/><stop offset=".5" stop-color="#27d3ff"/><stop offset="1" stop-color="#27d3ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="lbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27d3ff" stop-opacity=".25"/><stop offset=".5" stop-color="#c9f4ff"/><stop offset="1" stop-color="#27d3ff" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143258"/><stop offset="1" stop-color="#0a1c3c"/></linearGradient>
       <radialGradient id="stk" cx=".38" cy=".3" r=".95"><stop offset="0" stop-color="#5b679f"/><stop offset=".6" stop-color="#1a2245"/><stop offset="1" stop-color="#0a0f28"/></radialGradient>
       <radialGradient id="well" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#050818"/><stop offset="1" stop-color="#1e2851"/></radialGradient>
-      <linearGradient id="touch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2c"/><stop offset="1" stop-color="#161e48"/></linearGradient>
+      <linearGradient id="touch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1330"/><stop offset="1" stop-color="#1a2450"/></linearGradient>
       <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".65"/></filter>
       <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
       <clipPath id="clL2"><path d="M198 96 C198 60 228 46 264 46 C294 46 314 56 320 96 Z"/></clipPath>
       <clipPath id="clR2"><path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z"/></clipPath>
-      <clipPath id="shellclip"><path d="M250 124 C200 128 168 160 148 232 C128 302 106 384 102 426 C98 468 134 488 166 474 C206 458 228 404 260 390 C294 376 334 378 400 378 C466 378 506 376 540 390 C572 404 594 458 634 474 C666 488 702 468 698 426 C694 384 672 302 652 232 C632 160 600 128 550 124 C500 120 450 117 400 117 C350 117 300 120 250 124 Z"/></clipPath>
+      <clipPath id="shellclip"><path d="M268 140 C222 144 192 160 174 198 C152 244 134 322 126 380 C121 424 130 450 160 453 C190 456 210 439 226 407 C240 379 254 362 280 356 C312 349 352 347 400 347 C448 347 488 349 520 356 C546 362 560 379 574 407 C590 439 610 456 640 453 C670 450 679 424 674 380 C666 322 648 244 626 198 C608 160 578 144 532 140 C482 136 318 136 268 140 Z"/></clipPath>
     </defs>
-    <ellipse cx="400" cy="486" rx="260" ry="12" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <ellipse cx="400" cy="486" rx="250" ry="11" fill="#000" opacity=".5" filter="url(#soft)"/>
 
     <!-- triggers -->
-    <path d="M198 96 C198 60 228 46 264 46 C294 46 314 56 320 96 Z" fill="url(#shellg)" stroke="#8fa0cc" stroke-width="1.5"/>
+    <path d="M198 96 C198 60 228 46 264 46 C294 46 314 56 320 96 Z" fill="#22305e" fill-opacity=".55" stroke="#8fa0cc" stroke-width="1.5"/>
     <rect id="l2f" x="190" y="96" width="140" height="0" fill="#27d3ff" clip-path="url(#clL2)"/>
-    <path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z" fill="url(#shellg)" stroke="#8fa0cc" stroke-width="1.5"/>
+    <path d="M602 96 C602 60 572 46 536 46 C506 46 486 56 480 96 Z" fill="#22305e" fill-opacity=".55" stroke="#8fa0cc" stroke-width="1.5"/>
     <rect id="r2f" x="470" y="96" width="140" height="0" fill="#27d3ff" clip-path="url(#clR2)"/>
     <text class="glyphtxt" x="259" y="84" style="fill:#3a4573;font-size:14px">L2</text><text class="glyphtxt" x="541" y="84" style="fill:#3a4573;font-size:14px">R2</text>
 
     <!-- bumpers -->
-    <path class="btn" data-i="4" style="--c:#27d3ff;--f:url(#shellg);stroke:#8fa0cc" d="M166 136 C174 108 214 98 262 100 L320 104 C328 106 328 118 318 120 L206 132 C190 134 174 142 166 136 Z"/>
-    <path class="btn" data-i="5" style="--c:#27d3ff;--f:url(#shellg);stroke:#8fa0cc" d="M634 136 C626 108 586 98 538 100 L480 104 C472 106 472 118 482 120 L594 132 C610 134 626 142 634 136 Z"/>
-    <text class="glyphtxt" x="238" y="121" style="font-size:12px;fill:#3a4573">L1</text><text class="glyphtxt" x="562" y="121" style="font-size:12px;fill:#3a4573">R1</text>
+    <path class="btn" data-i="4" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".75" d="M172 136 C180 110 218 100 264 102 L320 106 C328 108 328 120 318 122 L210 133 C194 135 180 142 172 136 Z"/>
+    <path class="btn" data-i="5" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".75" d="M628 136 C620 110 582 100 536 102 L480 106 C472 108 472 120 482 122 L590 133 C606 135 620 142 628 136 Z"/>
+    <text class="glyphtxt" x="242" y="122" style="font-size:12px;fill:#7f92c4">L1</text><text class="glyphtxt" x="558" y="122" style="font-size:12px;fill:#7f92c4">R1</text>
 
-    <!-- shell -->
+    <!-- internals (seen through clear shell) -->
+    <g>
+      <rect x="256" y="152" width="288" height="196" rx="24" fill="url(#pcb)" stroke="#2e4d85" stroke-width="1.5"/>
+      <g stroke="#3f6db4" stroke-width="1.4" opacity=".65" fill="none">
+        <path d="M272 180 H340 M272 200 H320 M460 180 H528 M480 200 H528"/>
+        <path d="M280 320 H360 M440 320 H520"/>
+        <path d="M300 240 V300 M500 240 V300"/>
+      </g>
+      <g fill="none" stroke="#45639c" stroke-width="1.5"><circle cx="282" cy="172" r="5"/><circle cx="518" cy="172" r="5"/><circle cx="296" cy="330" r="5"/><circle cx="504" cy="330" r="5"/></g>
+      <rect x="338" y="250" width="124" height="44" rx="6" fill="#0d1734" stroke="#3a5a94" stroke-width="1.5"/>
+      <rect x="344" y="256" width="112" height="8" rx="3" fill="#1c2c58"/>
+      <text x="400" y="282" text-anchor="middle" style="font:600 11px 'Segoe UI',Arial;fill:#6f86b8">Li-ion 1000mAh</text>
+      <path d="M362 152 C362 136 438 136 438 152" fill="none" stroke="#d8b04a" stroke-width="7" opacity=".45"/>
+      <g><circle cx="192" cy="372" r="27" fill="#0c1430" stroke="#3a5a94" stroke-width="1.5"/><circle cx="192" cy="372" r="11" fill="#16224a"/><rect x="186" y="342" width="12" height="16" rx="3" fill="#22335f"/></g>
+      <g><circle cx="608" cy="372" r="27" fill="#0c1430" stroke="#3a5a94" stroke-width="1.5"/><circle cx="608" cy="372" r="11" fill="#16224a"/><rect x="602" y="342" width="12" height="16" rx="3" fill="#22335f"/></g>
+    </g>
+
+    <!-- clear shell -->
     <g filter="url(#sh)">
-      <path d="M250 124 C200 128 168 160 148 232 C128 302 106 384 102 426 C98 468 134 488 166 474 C206 458 228 404 260 390 C294 376 334 378 400 378 C466 378 506 376 540 390 C572 404 594 458 634 474 C666 488 702 468 698 426 C694 384 672 302 652 232 C632 160 600 128 550 124 C500 120 450 117 400 117 C350 117 300 120 250 124 Z" fill="url(#shellg)" stroke="#9aaad2" stroke-width="2"/>
+      <path d="M268 140 C222 144 192 160 174 198 C152 244 134 322 126 380 C121 424 130 450 160 453 C190 456 210 439 226 407 C240 379 254 362 280 356 C312 349 352 347 400 347 C448 347 488 349 520 356 C546 362 560 379 574 407 C590 439 610 456 640 453 C670 450 679 424 674 380 C666 322 648 244 626 198 C608 160 578 144 532 140 C482 136 318 136 268 140 Z" fill="#9fc4ef" fill-opacity=".13" stroke="#b7d4f5" stroke-opacity=".55" stroke-width="2"/>
     </g>
     <g clip-path="url(#shellclip)">
-      <ellipse cx="400" cy="120" rx="320" ry="60" fill="url(#gloss)"/>
-      <path d="M118 420 C130 470 170 480 196 462" fill="none" stroke="#7d8db8" stroke-width="3" opacity=".4"/>
-      <path d="M682 420 C670 470 630 480 604 462" fill="none" stroke="#7d8db8" stroke-width="3" opacity=".4"/>
+      <ellipse cx="400" cy="136" rx="300" ry="54" fill="url(#gloss)"/>
+      <path d="M150 372 C156 420 176 444 204 440" fill="none" stroke="#b7d4f5" stroke-opacity=".3" stroke-width="2.5"/>
+      <path d="M650 372 C644 420 624 444 596 440" fill="none" stroke="#b7d4f5" stroke-opacity=".3" stroke-width="2.5"/>
+      <path d="M236 352 C262 344 330 340 400 340 C470 340 538 344 564 352" fill="none" stroke="#b7d4f5" stroke-opacity=".18" stroke-width="1.5"/>
     </g>
-    <!-- dark center panel -->
-    <path d="M262 134 C216 138 188 166 172 228 C160 272 152 316 170 354 C192 394 250 392 300 386 C360 378 440 378 500 386 C550 392 608 394 630 354 C648 316 640 272 628 228 C612 166 584 138 538 134 C480 130 320 130 262 134 Z" fill="url(#panelg)" stroke="#2a356d" stroke-width="1.5"/>
-    <path d="M262 138 C220 142 194 168 178 228 C170 258 164 292 168 322" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
-    <path d="M270 140 C330 134 470 134 530 140 C480 150 320 150 270 140 Z" fill="#fff" opacity=".07"/>
 
+    <!-- lightbar (top edge) -->
+    <rect x="332" y="122" width="136" height="11" rx="5.500" fill="url(#lbar)" stroke="#7fe9ff" stroke-opacity=".6" stroke-width="1"/>
+    
     <!-- touchpad -->
-    <path class="btn" data-i="17" style="--c:#2f7bff;--f:url(#touch);stroke:#3a4a96" d="M302 142 L498 142 C506 142 510 148 508 156 L494 232 C492 240 486 244 478 244 L322 244 C314 244 308 240 306 232 L292 156 C290 148 294 142 302 142 Z"/>
-    <path d="M300 144 H500" stroke="url(#edge)" stroke-width="3" stroke-linecap="round" pointer-events="none"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></path>
-    <path d="M296 168 L504 168" stroke="#fff" stroke-opacity=".05" stroke-width="1" pointer-events="none"/>
+    <path class="btn" data-i="17" style="--c:#2f7bff;--f:url(#touch);stroke:#46589c" d="M312 152 H488 Q498 152 498 162 L493 228 Q492 238 482 238 H318 Q308 238 307 228 L302 162 Q302 152 312 152 Z"/>
+    <path d="M310 154 H490" stroke="url(#edge)" stroke-width="2.500" stroke-linecap="round" opacity=".35" pointer-events="none"/>
 
     <!-- share / options -->
-    <rect class="btn" data-i="8" style="--c:#27d3ff;--f:#e9eefb;stroke:#9aaad2" x="266" y="144" width="17" height="36" rx="8.500" transform="rotate(-8 274 162)"/>
-    <rect class="btn" data-i="9" style="--c:#27d3ff;--f:#e9eefb;stroke:#9aaad2" x="517" y="144" width="17" height="36" rx="8.500" transform="rotate(8 526 162)"/>
+    <rect class="btn" data-i="8" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".8" x="272" y="152" width="16" height="32" rx="8" transform="rotate(-7 280 168)"/>
+    <rect class="btn" data-i="9" style="--c:#27d3ff;--f:#2a3a6e;stroke:#8fa0cc" fill-opacity=".8" x="512" y="152" width="16" height="32" rx="8" transform="rotate(7 520 168)"/>
+    <text class="glyphtxt" x="252" y="150" style="font-size:10px;fill:#5f72ab">SHARE</text>
+    <text class="glyphtxt" x="548" y="150" style="font-size:10px;fill:#5f72ab">OPTIONS</text>
+
     <!-- dpad -->
-    <g transform="translate(232 226)">
-      <circle r="62" fill="url(#well)" stroke="#2a356d" stroke-width="1.5"/>
-      <path class="btn" data-i="12" style="--c:#2f7bff;--f:#e9eefb;stroke:#9aaad2" d="M-14 -8 L-14 -42 Q-14 -50 -6 -50 L6 -50 Q14 -50 14 -42 L14 -8 L0 6 Z"/>
-      <path class="btn" data-i="13" style="--c:#2f7bff;--f:#e9eefb;stroke:#9aaad2" d="M-14 8 L0 -6 L14 8 L14 42 Q14 50 6 50 L-6 50 Q-14 50 -14 42 Z"/>
-      <path class="btn" data-i="14" style="--c:#2f7bff;--f:#e9eefb;stroke:#9aaad2" d="M-8 -14 L-42 -14 Q-50 -14 -50 -6 L-50 6 Q-50 14 -42 14 L-8 14 L6 0 Z"/>
-      <path class="btn" data-i="15" style="--c:#2f7bff;--f:#e9eefb;stroke:#9aaad2" d="M8 -14 L42 -14 Q50 -14 50 -6 L50 6 Q50 14 42 14 L8 14 L-6 0 Z"/>
+    <g transform="translate(228 232)">
+      <circle r="60" fill="url(#well)" fill-opacity=".85" stroke="#2a356d" stroke-width="1.5"/>
+      <path class="btn" data-i="12" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-14 -8 L-14 -42 Q-14 -50 -6 -50 L6 -50 Q14 -50 14 -42 L14 -8 L0 6 Z"/>
+      <path class="btn" data-i="13" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-14 8 L0 -6 L14 8 L14 42 Q14 50 6 50 L-6 50 Q-14 50 -14 42 Z"/>
+      <path class="btn" data-i="14" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M-8 -14 L-42 -14 Q-50 -14 -50 -6 L-50 6 Q-50 14 -42 14 L-8 14 L6 0 Z"/>
+      <path class="btn" data-i="15" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" d="M8 -14 L42 -14 Q50 -14 50 -6 L50 6 Q50 14 42 14 L8 14 L-6 0 Z"/>
       <g fill="#5a679c" pointer-events="none"><path d="M0 -38 l-5 7 h10z"/><path d="M0 38 l-5 -7 h10z"/><path d="M-38 0 l7 -5 v10z"/><path d="M38 0 l-7 -5 v10z"/></g>
     </g>
 
     <!-- face buttons -->
-    <g transform="translate(568 226)">
-      <circle r="66" fill="url(#well)" stroke="#2a356d" stroke-width="1.5"/>
+    <g transform="translate(572 232)">
+      <circle r="64" fill="url(#well)" fill-opacity=".85" stroke="#2a356d" stroke-width="1.5"/>
       <circle class="btn" data-i="3" style="--c:#2ee59d;--f:#101733" cx="0" cy="-42" r="21"/>
       <path class="glyph" style="stroke:#2ee59d" d="M0 -53 L-9 -37 H9 Z"/>
       <circle class="btn" data-i="1" style="--c:#ff4d6a;--f:#101733" cx="42" cy="0" r="21"/>
@@ -211,16 +231,19 @@ button:active{transform:scale(.96)}
       <rect class="glyph" style="stroke:#ff7be5" x="-50" y="-8" width="16" height="16" rx="1"/>
     </g>
 
+    <!-- speaker holes -->
+    <g fill="#22305e"><circle cx="392" cy="300" r="1.8"/><circle cx="400" cy="300" r="1.8"/><circle cx="408" cy="300" r="1.8"/><circle cx="392" cy="308" r="1.8"/><circle cx="400" cy="308" r="1.8"/><circle cx="408" cy="308" r="1.8"/></g>
+
     <!-- PS button -->
-    <circle class="btn" data-i="16" style="--c:#2f7bff;--f:#e9eefb;stroke:#9aaad2" cx="400" cy="318" r="19"/>
-    <text class="glyphtxt" x="400" y="324" style="font-size:16px;font-style:italic;fill:#2a3566">PS</text>
+    <circle class="btn" data-i="16" style="--c:#2f7bff;--f:#26335f;stroke:#9aaad2" cx="400" cy="334" r="17"/>
+    <text class="glyphtxt" x="400" y="340" style="font-size:15px;font-style:italic;fill:#8fa0cc">PS</text>
 
     <!-- sticks -->
-    <g transform="translate(316 330)">
+    <g transform="translate(322 336)">
       <circle r="45" fill="url(#well)" stroke="#2a356d" stroke-width="2"/>
       <g class="cap" id="capL"><circle class="btn" data-i="10" style="--c:#27d3ff;--f:url(#stk);stroke:#5a679c" r="30"/><circle r="21" fill="none" stroke="#6c7aae" stroke-opacity=".6" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#6c7aae" stroke-opacity=".5" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
     </g>
-    <g transform="translate(484 330)">
+    <g transform="translate(478 336)">
       <circle r="45" fill="url(#well)" stroke="#2a356d" stroke-width="2"/>
       <g class="cap" id="capR"><circle class="btn" data-i="11" style="--c:#27d3ff;--f:url(#stk);stroke:#5a679c" r="30"/><circle r="21" fill="none" stroke="#6c7aae" stroke-opacity=".6" stroke-width="1.5" pointer-events="none"/><circle r="12" fill="none" stroke="#6c7aae" stroke-opacity=".5" stroke-width="1.2" pointer-events="none"/><ellipse cx="-8" cy="-12" rx="11" ry="6" fill="#fff" opacity=".18" pointer-events="none"/></g>
     </g>
@@ -237,12 +260,11 @@ button:active{transform:scale(.96)}
     <p class="warn">⚠ بتكتب في ذاكرة الدراع، جرّب على دراع احتياطي الأول. USB فقط، كروم أو إيدج. PS4 وPS5.</p>
   </section>
   <section class="panel p-drift">
-    <h2>الدريفت (العصيان)</h2>
+    <h2>حركة العصيان</h2>
     <div class="sticks">
-      <div class="sbox"><div class="pos"><i id="dot-l"></i></div><small>L <span id="lx">0.00</span>, <span id="ly">0.00</span></small><span class="chip idle" id="chip-l">---</span><small>أقصى <span id="ld" dir="ltr">0%</span></small></div>
-      <div class="sbox"><div class="pos"><i id="dot-r"></i></div><small>R <span id="rx">0.00</span>, <span id="ry">0.00</span></small><span class="chip idle" id="chip-r">---</span><small>أقصى <span id="rd" dir="ltr">0%</span></small></div>
+      <div class="sbox"><div class="pos"><i id="dot-l"></i></div><small>L <span id="lx">0.00</span>, <span id="ly">0.00</span></small></div>
+      <div class="sbox"><div class="pos"><i id="dot-r"></i></div><small>R <span id="rx">0.00</span>, <span id="ry">0.00</span></small></div>
     </div>
-    <div class="btns"><button class="reset" id="reset">إعادة القياس</button></div>
   </section>
   <section class="panel p-trig">
     <h2>التريجرز L2 / R2</h2>
@@ -262,7 +284,7 @@ button:active{transform:scale(.96)}
   var $=function(i){return document.getElementById(i)};
   var els={};
   [].forEach.call(document.querySelectorAll('.btn[data-i]'),function(e){els[e.getAttribute('data-i')]=e});
-  var peaks={lx:0,ly:0,rx:0,ry:0}, LIMIT=0.10, off=[0,0,0,0];
+  var LIMIT=0.10, off=[0,0,0,0];
   var cal={run:false,t0:0,n:0,s:[0,0,0,0],mx:[0,0,0,0],mn:[0,0,0,0]};
   function pct(v){return Math.round(Math.min(1,Math.abs(v))*100)+'%'}
   function padName(id){var l=id.toLowerCase();
@@ -270,7 +292,6 @@ button:active{transform:scale(.96)}
     if(l.indexOf('054c')>=0||l.indexOf('dualshock')>=0||l.indexOf('wireless controller')>=0)return 'دراع PS4 (DualShock 4)';
     return id.length>46?id.slice(0,46)+'…':id}
   function getPad(){if(!navigator.getGamepads)return null;var l=navigator.getGamepads();for(var k=0;k<l.length;k++){if(l[k]&&l[k].connected)return l[k]}return null}
-  function chip(e,d){if(d>LIMIT){e.className='chip bad';e.textContent='فيه دريفت'}else{e.className='chip ok';e.textContent='سليمة'}}
   function calChip(e,n,d){e.className='chip '+(d>LIMIT?'bad':(d>0.04?'idle':'ok'));e.textContent=n+' '+Math.round(d*100)+'%'}
   var lastOn=false;
   function tick(){
@@ -287,14 +308,10 @@ button:active{transform:scale(.96)}
       var lx=raw[0]-off[0],ly=raw[1]-off[1],rx=raw[2]-off[2],ry=raw[3]-off[3];
       $('capL').style.transform='translate('+(lx*13)+'px,'+(ly*13)+'px)';
       $('capR').style.transform='translate('+(rx*13)+'px,'+(ry*13)+'px)';
-      peaks.lx=Math.max(peaks.lx,Math.abs(lx));peaks.ly=Math.max(peaks.ly,Math.abs(ly));
-      peaks.rx=Math.max(peaks.rx,Math.abs(rx));peaks.ry=Math.max(peaks.ry,Math.abs(ry));
-      var ld=Math.max(peaks.lx,peaks.ly),rd=Math.max(peaks.rx,peaks.ry);
       $('dot-l').style.left=(50+lx*40)+'%';$('dot-l').style.top=(50+ly*40)+'%';
       $('dot-r').style.left=(50+rx*40)+'%';$('dot-r').style.top=(50+ry*40)+'%';
       $('lx').textContent=lx.toFixed(2);$('ly').textContent=ly.toFixed(2);
       $('rx').textContent=rx.toFixed(2);$('ry').textContent=ry.toFixed(2);
-      $('ld').textContent=pct(ld);$('rd').textContent=pct(rd);chip($('chip-l'),ld);chip($('chip-r'),rd);
       var l2=p.buttons[6]?p.buttons[6].value:0,r2=p.buttons[7]?p.buttons[7].value:0;
       $('l2b').style.width=pct(l2);$('l2v').textContent=pct(l2);$('r2b').style.width=pct(r2);$('r2v').textContent=pct(r2);
       $('l2f').setAttribute('y',96-52*l2);$('l2f').setAttribute('height',52*l2);
@@ -302,7 +319,6 @@ button:active{transform:scale(.96)}
     }
     requestAnimationFrame(tick);
   }
-  $('reset').addEventListener('click',function(){peaks={lx:0,ly:0,rx:0,ry:0}});
   function buzz(s,w){var p=getPad(),a=p&&p.vibrationActuator;
     if(a&&a.playEffect){$('buzz-note').textContent='الدراع المفروض يهز ثانية ونص.';
       a.playEffect('dual-rumble',{duration:1500,strongMagnitude:s,weakMagnitude:w}).catch(function(){$('buzz-note').textContent='الاهتزاز مااشتغلش. جرّب كابل USB على كروم.'})}
@@ -323,13 +339,14 @@ button:active{transform:scale(.96)}
   var $=function(i){return document.getElementById(i)};
   var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   var FILTERS=[{vendorId:0x054c,productId:0x05c4},{vendorId:0x054c,productId:0x09cc},{vendorId:0x054c,productId:0x0ce6}];
-  var st={dev:null,kind:null,ready:false,busy:false,len:0};
+  var st={dev:null,kind:null,ready:false,busy:false,len:0,granted:false};
   var supported=function(d){return d.vendorId===0x054c&&(d.productId===0x05c4||d.productId===0x09cc||d.productId===0x0ce6)};
   var batEl=$('bat'),batTx=$('bat-tx'),batFill=$('bat-fill'),batBolt=$('bat-bolt');
   function batSet(mode,pct,chg){
     batEl.className='bat '+mode;
     if(mode==='ok'){var c=pct>40?'#2ee59d':(pct>20?'#ffb020':'#ff4d6a');batFill.setAttribute('width',Math.max(1,Math.round(pct*0.2)));batFill.setAttribute('fill',c);batTx.textContent='الشحن '+pct+'%'+(chg?' (بيشحن)':'');batBolt.style.display=chg?'':'none'}
-    else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='اربط عشان تشوف الشحن'}
+    else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='اربط أول دراع (مرة واحدة بس)'}
+    else if(mode==='plug'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='وصّل دراع والشحن هيظهر لوحده'}
     else if(mode==='wait'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='بيقرا الشحن...'}
     else if(mode==='na'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='الشحن مش متاح بالتوصيلة دي'}
   }
@@ -349,45 +366,71 @@ button:active{transform:scale(.96)}
       else if(s===2){lvl=100;state='full'}
       else state='error'}
     return {pct:lvl,chg:state==='charging',usb:usb,state:state,raw:raw}}
-  /* charging diagnosis (USB only) */
-  var WIN=90000,diag={key:'',t0:0,start:0,max:0,min:99,since:0,last:null};
+  /* auto charging check (USB only): starts on connect, runs ~3 minutes */
+  var CHGWIN=180000,CHGSAMP=3000,diag={last:null,ts:0};
   var chgEl=$('chg');
   function chgShow(cls,txt){chgEl.style.display='';chgEl.className='hint chg '+cls;chgEl.textContent=txt}
-  var HINT=' ممكن عطل في دايرة الشحن أو البطارية أو بورت USB (تلميح مش تشخيص أكيد).';
-  function chgRender(){
-    var r=diag.last;if(!r||!r.usb){chgEl.style.display='none';return}
-    var now=Date.now(),key=r.state;
-    if(diag.key!==key){diag={key:key,t0:now,start:r.raw,max:r.raw,min:r.raw,since:now,last:r}}
-    diag.last=r;diag.max=Math.max(diag.max,r.raw);diag.min=Math.min(diag.min,r.raw);
-    if(r.state==='full'){chgShow('ok','حالة الشحن: ممتلئ ✓ ('+r.pct+'%)');return}
-    if(r.state==='charging'){
-      var el=now-diag.t0;
-      if(el<WIN){chgShow('ok','حالة الشحن: بيشحن ⚡ '+r.pct+'% • بيراقب الزيادة، فاضل '+Math.ceil((WIN-el)/1000)+' ثانية من '+(WIN/1000));return}
-      if(diag.max>diag.start)chgShow('ok','✓ الشحن بيزيد (فرق '+((diag.max-diag.start)*10)+'% في '+(WIN/1000)+' ثانية). الدراع بيشحن عادي.');
-      else chgShow('warn','النسبة ثابتة على '+r.pct+'% بعد '+(WIN/1000)+' ثانية. القياس بخطوات 10% فممكن يحتاج دقايق أكتر. لو فضلت ثابتة فترة طويلة:'+HINT);
+  var ctest={run:false,done:false,t0:0,samples:[],lastSamp:0};
+  function chgBtnReset(){var b=$('chg-btn');if(b)b.textContent='فحص الشحن'}
+  function chgReset(){chgBtnReset();ctest.run=false;ctest.done=false;ctest.t0=0;ctest.samples=[];ctest.lastSamp=0;chgEl.style.display='none'}
+  function chgClassify(){
+    var s=ctest.samples,n=s.length;
+    ctest.run=false;ctest.done=true;
+    if(n<10){chgShow('warn','الفحص مكملش، البيانات قليلة. دوس فحص الشحن تاني وسيبه يخلص.');return}
+    var first=s[0],lastS=s[n-1];
+    var nC=0,nN=0,nE=0,i;
+    for(i=0;i<n;i++){var q=s[i].st;if(q==='charging')nC++;else if(q==='notcharging')nN++;else if(q==='error')nE++}
+    var mins=Math.max(1,Math.round((lastS.t-first.t)/60000));
+    if(lastS.st==='full'){chgShow('ok','الشحن وصل 100%، الدراع ممتلئ ✓');return}
+    if(lastS.pct>first.pct&&nC>0){chgShow('ok','✓ الشحن شغال والبطارية بتاخد شحن: النسبة زادت من '+first.pct+'% لـ '+lastS.pct+'% في '+mins+' دقيقة.');return}
+    if(nC===n){
+      if(lastS.pct<first.pct)chgShow('warn','بيبلّغ إنه بيشحن بس النسبة نزلت من '+first.pct+'% لـ '+lastS.pct+'% في '+mins+' دقيقة. السبب الغالب: بطارية ضعيفة أو مستهلكة (تلميح مش تشخيص أكيد).');
+      else chgShow('warn','النتيجة مش واضحة، سيبه أكتر: بيشحن بس النسبة ثابتة على '+lastS.pct+'% في '+mins+' دقيقة. البطارية بتتقاس بخطوات 10%، فممكن تكون بطيئة أو ضعيفة. سيبه 10 دقايق وكرر الفحص، ولو فضلت ثابتة يبقى غالبًا بطارية ضعيفة (تلميح مش تشخيص).');
       return}
-    /* notcharging / error: wait 5s so a momentary state does not trigger the hint */
-    if(now-diag.since<5000){chgShow('warn','حالة الشحن: بيتأكد...');return}
-    if(r.state==='error')chgShow('bad','حالة الشحن: الدراع بيبلّغ عن خطأ في الشحن.'+HINT);
-    else chgShow('bad','حالة الشحن: مش بيشحن وهو متوصل USB.'+HINT)}
-  setInterval(chgRender,500);
+    if(nC===0&&(nN+nE)===n){chgShow('warn','متوصل بكابل بس الدراع مش بيبلّغ عن شحن طول الفحص ('+mins+' دقيقة). السبب الغالب: دايرة الشحن (IC) أو بورت USB (تلميح مش تشخيص أكيد).');return}
+    chgShow('warn','النتيجة مش واضحة، سيبه أكتر: القراءات اتغيرت أثناء الفحص. سيب الدراع متوصل وكرر الفحص.');
+  }
+  var chgBtn=$('chg-btn');
+  function chgStop(){ctest.run=false;chgBtn.textContent='فحص الشحن'}
+  chgBtn.addEventListener('click',function(){
+    if(ctest.run){chgStop();chgShow('warn','اتوقف الفحص قبل ما يخلص.');return}
+    var r=diag.last;if(!r||!r.usb)return;
+    if(r.state==='full'){chgShow('ok','الدراع ممتلئ ✓ مش هينفع نفحص الزيادة.');return}
+    if(r.pct>=90){chgShow('ok','البطارية شبه ممتلئة ('+r.pct+'%)، مش هينفع نحكم على الشحن. فرّغها شوية وجرّب.');return}
+    ctest.run=true;ctest.done=false;ctest.t0=Date.now();ctest.samples=[];ctest.lastSamp=0;
+    chgBtn.textContent='وقف الفحص';
+  });
+  setInterval(function(){
+    var now=Date.now(),fresh=diag.last&&diag.last.usb&&(now-diag.ts<2500);
+    chgBtn.style.display=fresh||ctest.run?'':'none';
+    if(!fresh){if(ctest.run){chgStop();chgShow('warn','الدراع اتفصل أثناء الفحص.')}else if(!ctest.done)chgEl.style.display='none';return}
+    if(!ctest.run)return;
+    var r=diag.last;
+    if(now-ctest.lastSamp>=CHGSAMP||ctest.samples.length===0){ctest.samples.push({t:now,pct:r.pct,raw:r.raw,st:r.state});ctest.lastSamp=now}
+    var el=now-ctest.t0;
+    if(el>=CHGWIN){chgStop();chgClassify();return}
+    var stWord=r.state==='charging'?'بيشحن':(r.state==='notcharging'?'مش بيشحن':(r.state==='full'?'ممتلئ':'خطأ'));
+    chgShow(r.state==='charging'?'ok':'warn','جاري فحص الشحن… دلوقتي '+r.pct+'% ('+stWord+') • فاضل '+Math.ceil((CHGWIN-el)/1000)+' ثانية');
+  },500);
   var lastBat=0,seen=0;
   function onInput(e){
     st.len=e.data.byteLength;seen++;
-    var r=parseBattery(st.kind,e);diag.last=r;
+    var r=parseBattery(st.kind,e);diag.last=r;diag.ts=Date.now();
     var now=Date.now();if(now-lastBat<700)return;lastBat=now;
     if(r)batSet('ok',r.pct,r.chg);else batSet('na')}
   async function attach(dev){
     if(st.dev&&st.dev!==dev){try{st.dev.oninputreport=null}catch(x){}}
     if(!dev.opened)await dev.open();
-    st.dev=dev;st.kind=dev.productId===0x0ce6?'ds5':'ds4';st.len=0;st.ready=false;
+    st.dev=dev;st.granted=true;st.kind=dev.productId===0x0ce6?'ds5':'ds4';st.len=0;st.ready=false;chgReset();
     batSet('wait');dev.oninputreport=onInput}
   async function autoAttach(){
     if(!navigator.hid){batEl.style.display='none';return}
-    try{var l=(await navigator.hid.getDevices()).filter(supported);if(l.length===1)await attach(l[0]);else batSet('link')}catch(x){batSet('link')}}
+    try{var l=(await navigator.hid.getDevices()).filter(supported);
+      if(l.length){st.granted=true;await attach(l[0])}
+      else batSet(st.granted?'plug':'link')}catch(x){batSet(st.granted?'plug':'link')}}
   if(navigator.hid){
-    navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;batSet('link')}});
-    navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev)attach(e.device).catch(function(){})});
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;autoAttach()}});
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev){st.granted=true;attach(e.device).catch(function(){})}});
   }
   batEl.addEventListener('click',async function(){
     if(!navigator.hid||(st.dev&&st.dev.opened))return;
